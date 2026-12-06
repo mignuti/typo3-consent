@@ -1,0 +1,38 @@
+/* Mignuti Consent – cookie table (content element / lib.mignutiConsentTable). Loaded only where the table is used. */
+/* Stack the table when ITS OWN width is small (narrow content column on a wide page), not only on small screens. */
+.mig-consent-table{margin:1.5em 0;font-size:.9375em;line-height:1.5;container-type:inline-size}
+.mig-consent-table__wrap{overflow-x:auto;margin:0 0 1.5em}
+.mig-consent-table__wrap:focus-visible{outline:2px solid currentColor;outline-offset:2px}
+.mig-consent-table__table{width:100%;border-collapse:collapse;text-align:left}
+/* Themes like Bootstrap 5 colour captions grey (--bs-secondary-color, ~4.1:1 on white) → keep the body text colour. */
+.mig-consent-table__table caption{caption-side:top;text-align:left;font-weight:700;font-size:1.1em;padding:0 0 .5em;color:inherit}
+.mig-consent-table__desc{display:block;font-weight:400;font-size:.9em;opacity:.9}
+.mig-consent-table__table th,.mig-consent-table__table td{border:1px solid currentColor;border-color:rgba(127,127,127,.35);padding:.5em .65em;vertical-align:top}
+.mig-consent-table__table thead th{font-weight:700;background:rgba(127,127,127,.08)}
+.mig-consent-table__table tbody th{font-weight:600}
+.mig-consent-table__cookies{margin:0;padding:0 0 0 1.1em}
+.mig-consent-table__cookies li{margin:0 0 .25em}
+.mig-consent-table__actions{margin:0 0 1.5em}
+.mig-consent-table__text p{margin:0 0 1em;overflow-wrap:break-word}
+/* WORD-153: break-word (not anywhere) keeps whole words as the column minimum, so auto table layout never splits
+   "Datenschutzerklärung" into "Datenschutz-erklä-rung"; hyphens:manual overrides themes with hyphens:auto. */
+.mig-consent-table__table th,.mig-consent-table__table td{overflow-wrap:break-word;word-break:normal;-webkit-hyphens:manual;hyphens:manual}
+/* Fallback for browsers without container queries */
+@media (max-width:700px){
+.mig-consent-table__table thead{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0)}
+.mig-consent-table__table,.mig-consent-table__table tbody,.mig-consent-table__table tr,.mig-consent-table__table th,.mig-consent-table__table td{display:block;width:auto}
+.mig-consent-table__table caption{display:block}
+.mig-consent-table__table tr{border:1px solid rgba(127,127,127,.35);margin:0 0 1em}
+.mig-consent-table__table tbody th,.mig-consent-table__table td{border:0;border-top:1px solid rgba(127,127,127,.2)}
+.mig-consent-table__table tbody th{border-top:0}
+.mig-consent-table__table td::before{content:attr(data-label);display:block;font-weight:600;font-size:.85em;opacity:.9}
+}
+@container (max-width:1100px){
+.mig-consent-table__table thead{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0)}
+.mig-consent-table__table,.mig-consent-table__table tbody,.mig-consent-table__table tr,.mig-consent-table__table th,.mig-consent-table__table td{display:block;width:auto}
+.mig-consent-table__table caption{display:block}
+.mig-consent-table__table tr{border:1px solid rgba(127,127,127,.35);margin:0 0 1em}
+.mig-consent-table__table tbody th,.mig-consent-table__table td{border:0;border-top:1px solid rgba(127,127,127,.2)}
+.mig-consent-table__table tbody th{border-top:0}
+.mig-consent-table__table td::before{content:attr(data-label);display:block;font-weight:600;font-size:.85em;opacity:.9}
+}

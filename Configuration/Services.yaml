@@ -1,0 +1,48 @@
+# Only the backend module controller and the console commands are registered as services (no scanning of Classes/: renderer and middlewares
+# are created with GeneralUtility::makeInstance and work the same in TYPO3 11–14).
+services:
+  _defaults:
+    autowire: true
+    autoconfigure: true
+    public: false
+
+  Mignuti\Consent\Controller\LogModuleController:
+    public: true
+
+  Mignuti\Consent\Command\CleanupCommand:
+    tags:
+      - name: console.command
+        command: 'mignuti-consent:cleanup'
+        description: 'Mignuti Consent: delete consent log entries older than the retention period'
+        schedulable: true
+
+  Mignuti\Consent\Command\ShowCommand:
+    tags:
+      - name: console.command
+        command: 'mignuti-consent:show'
+        description: 'Mignuti Consent: show consent log entries'
+        schedulable: false
+
+  Mignuti\Consent\Command\ScanCommand:
+    tags:
+      - name: console.command
+        command: 'mignuti-consent:scan'
+        description: 'Mignuti Consent: scan the pages of a site for third-party services and suggest catalog services'
+        schedulable: true
+
+  Mignuti\Consent\Command\SetupCommand:
+    tags:
+      - name: console.command
+        command: 'mignuti-consent:setup'
+        description: 'Mignuti Consent: create the database tables of this extension (only tx_mignuticonsent_*, nothing is changed or dropped)'
+        schedulable: true
+
+  Mignuti\Consent\Command\ImportCommand:
+    tags:
+      - name: console.command
+        command: 'mignuti-consent:import'
+        description: 'Mignuti Consent: import services from Cookiebot or sg_cookie_optin'
+        schedulable: false
+
+  Mignuti\Consent\Import\Importer:
+    public: true

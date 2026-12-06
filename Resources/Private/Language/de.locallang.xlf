@@ -1,0 +1,856 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<xliff xmlns="urn:oasis:names:tc:xliff:document:1.2" version="1.2">
+  <file source-language="en" target-language="de" datatype="plaintext" original="EXT:mignuti_consent/Resources/Private/Language/locallang.xlf" product-name="mignuti_consent">
+    <header/>
+    <body>
+      <trans-unit id="module.title">
+        <source>Mignuti Consent – consent log</source>
+        <target>Mignuti Consent – Einwilligungsnachweise</target>
+      </trans-unit>
+      <trans-unit id="module.intro">
+        <source>Every decision in the consent banner is stored here: time, random consent ID, banner version, choice, action, language and page path. No IP addresses, no user agents.</source>
+        <target>Hier steht jede Entscheidung im Einwilligungsbanner: Zeitpunkt, zufällige Einwilligungs-ID, Banner-Version, Auswahl, Aktion, Sprache und Seitenpfad. Keine IP-Adressen, keine User-Agents.</target>
+      </trans-unit>
+      <trans-unit id="setup.missing.title">
+        <source>The tables of the extension have not been created yet.</source>
+        <target>Die Tabellen der Extension sind noch nicht angelegt.</target>
+      </trans-unit>
+      <trans-unit id="setup.missing.text">
+        <source>The banner works, but consents are not logged until then. Run once: System → Scheduler → new task "Execute console commands" → mignuti-consent:setup (no system-maintainer rights needed), or Admin Tools → Maintenance → "Analyze Database Structure", or on the command line: vendor/bin/typo3 mignuti-consent:setup.</source>
+        <target>Der Banner funktioniert, Einwilligungen werden bis dahin aber nicht protokolliert. Dazu einmal ausführen: System → Planer → neue Aufgabe „Konsolenbefehle ausführen“ → mignuti-consent:setup (ohne System-Maintainer-Rechte), oder Admin-Werkzeuge → Wartung → „Datenbankstruktur analysieren“, oder auf der Kommandozeile: vendor/bin/typo3 mignuti-consent:setup.</target>
+      </trans-unit>
+      <trans-unit id="stats.title">
+        <source>Last 30 days</source>
+        <target>Letzte 30 Tage</target>
+      </trans-unit>
+      <trans-unit id="stats.total">
+        <source>Total</source>
+        <target>Gesamt</target>
+      </trans-unit>
+      <trans-unit id="filter.title">
+        <source>Filter</source>
+        <target>Filter</target>
+      </trans-unit>
+      <trans-unit id="filter.period">
+        <source>Period</source>
+        <target>Zeitraum</target>
+      </trans-unit>
+      <trans-unit id="filter.action">
+        <source>Action</source>
+        <target>Aktion</target>
+      </trans-unit>
+      <trans-unit id="filter.site">
+        <source>Site</source>
+        <target>Site</target>
+      </trans-unit>
+      <trans-unit id="filter.allSites">
+        <source>All sites</source>
+        <target>Alle Sites</target>
+      </trans-unit>
+      <trans-unit id="filter.id">
+        <source>Consent ID</source>
+        <target>Einwilligungs-ID</target>
+      </trans-unit>
+      <trans-unit id="filter.idHelp">
+        <source>Full ID or its beginning (hexadecimal). Visitors find their ID in the privacy settings dialog.</source>
+        <target>Ganze ID oder ihr Anfang (hexadezimal). Besucher finden ihre ID im Dialog der Datenschutz-Einstellungen.</target>
+      </trans-unit>
+      <trans-unit id="filter.submit">
+        <source>Apply filter</source>
+        <target>Filter anwenden</target>
+      </trans-unit>
+      <trans-unit id="export.button">
+        <source>Export CSV (current filter)</source>
+        <target>CSV exportieren (aktueller Filter)</target>
+      </trans-unit>
+      <trans-unit id="chain.button">
+        <source>Verify hash chain</source>
+        <target>Hash-Kette prüfen</target>
+      </trans-unit>
+      <trans-unit id="chain.ok">
+        <source>Hash chain intact: %1$s entries checked, no entry was changed, inserted or removed in between.</source>
+        <target>Hash-Kette intakt: %1$s Einträge geprüft, kein Eintrag wurde verändert, eingefügt oder dazwischen entfernt.</target>
+      </trans-unit>
+      <trans-unit id="chain.broken">
+        <source>Hash chain broken at entry %1$s: this entry or its predecessor was changed, inserted or deleted outside the extension.</source>
+        <target>Hash-Kette unterbrochen bei Eintrag %1$s: Dieser Eintrag oder sein Vorgänger wurde außerhalb der Extension verändert, eingefügt oder gelöscht.</target>
+      </trans-unit>
+      <trans-unit id="chain.shortened">
+        <source>The chain starts on %1$s; older entries were deleted (retention period).</source>
+        <target>Die Kette beginnt am %1$s; ältere Einträge wurden gelöscht (Aufbewahrungsfrist).</target>
+      </trans-unit>
+      <trans-unit id="chain.legacy">
+        <source>%1$s older entries without hash (written before version 0.99.0) were not checked.</source>
+        <target>%1$s ältere Einträge ohne Hash (vor Version 0.99.0 geschrieben) wurden nicht geprüft.</target>
+      </trans-unit>
+      <trans-unit id="list.title">
+        <source>Entries</source>
+        <target>Einträge</target>
+      </trans-unit>
+      <trans-unit id="list.caption">
+        <source>Consent log, newest first, page %1$s of %2$s</source>
+        <target>Einwilligungsnachweise, neueste zuerst, Seite %1$s von %2$s</target>
+      </trans-unit>
+      <trans-unit id="list.pagination">
+        <source>Pages</source>
+        <target>Seiten</target>
+      </trans-unit>
+      <trans-unit id="list.prev">
+        <source>Newer entries</source>
+        <target>Neuere Einträge</target>
+      </trans-unit>
+      <trans-unit id="list.next">
+        <source>Older entries</source>
+        <target>Ältere Einträge</target>
+      </trans-unit>
+      <trans-unit id="list.empty">
+        <source>No entries for this filter.</source>
+        <target>Keine Einträge für diesen Filter.</target>
+      </trans-unit>
+      <trans-unit id="col.date">
+        <source>Time (server time)</source>
+        <target>Zeit (Serverzeit)</target>
+      </trans-unit>
+      <trans-unit id="col.id">
+        <source>Consent ID</source>
+        <target>Einwilligungs-ID</target>
+      </trans-unit>
+      <trans-unit id="col.action">
+        <source>Action</source>
+        <target>Aktion</target>
+      </trans-unit>
+      <trans-unit id="col.preferences">
+        <source>Preferences</source>
+        <target>Komfort</target>
+      </trans-unit>
+      <trans-unit id="col.statistics">
+        <source>Statistics</source>
+        <target>Statistik</target>
+      </trans-unit>
+      <trans-unit id="col.marketing">
+        <source>Marketing</source>
+        <target>Marketing</target>
+      </trans-unit>
+      <trans-unit id="col.version">
+        <source>Banner version</source>
+        <target>Banner-Version</target>
+      </trans-unit>
+      <trans-unit id="col.language">
+        <source>Language</source>
+        <target>Sprache</target>
+      </trans-unit>
+      <trans-unit id="col.page">
+        <source>Page</source>
+        <target>Seite</target>
+      </trans-unit>
+      <trans-unit id="col.site">
+        <source>Site</source>
+        <target>Site</target>
+      </trans-unit>
+      <trans-unit id="action.">
+        <source>All actions</source>
+        <target>Alle Aktionen</target>
+      </trans-unit>
+      <trans-unit id="action.accept">
+        <source>Accepted all</source>
+        <target>Alle akzeptiert</target>
+      </trans-unit>
+      <trans-unit id="action.reject">
+        <source>Rejected</source>
+        <target>Abgelehnt</target>
+      </trans-unit>
+      <trans-unit id="action.save">
+        <source>Saved selection</source>
+        <target>Auswahl gespeichert</target>
+      </trans-unit>
+      <trans-unit id="action.api">
+        <source>Via API</source>
+        <target>Über API</target>
+      </trans-unit>
+      <trans-unit id="action.implied">
+        <source>Implied (scrolling / next page, no click)</source>
+        <target>Stillschweigend (Weiterscrollen / weitere Seite, kein Klick)</target>
+      </trans-unit>
+      <trans-unit id="yesno.0">
+        <source>no</source>
+        <target>nein</target>
+      </trans-unit>
+      <trans-unit id="yesno.1">
+        <source>yes</source>
+        <target>ja</target>
+      </trans-unit>
+      <trans-unit id="period.30">
+        <source>Last 30 days</source>
+        <target>Letzte 30 Tage</target>
+      </trans-unit>
+      <trans-unit id="period.7">
+        <source>Last 7 days</source>
+        <target>Letzte 7 Tage</target>
+      </trans-unit>
+      <trans-unit id="period.90">
+        <source>Last 90 days</source>
+        <target>Letzte 90 Tage</target>
+      </trans-unit>
+      <trans-unit id="period.365">
+        <source>Last 12 months</source>
+        <target>Letzte 12 Monate</target>
+      </trans-unit>
+      <trans-unit id="period.all">
+        <source>All</source>
+        <target>Alle</target>
+      </trans-unit>
+      <trans-unit id="uc.title">
+        <source>Unclassified cookies and storage items</source>
+        <target>Nicht zugeordnete Cookies und Speichereinträge</target>
+      </trans-unit>
+      <trans-unit id="uc.intro">
+        <source>Names that visitors' browsers found on the site after a decision but that no service in the dialog declares. Only the name, its type, the dates and a counter are stored, no values and no IP address. Assign a name to a service (it then appears in the tab "Details") or ignore it. Changes clear the page cache.</source>
+        <target>Namen, die Browser von Besuchern nach einer Entscheidung auf der Website gefunden haben, die aber kein Dienst im Dialog angibt. Gespeichert werden nur der Name, die Art, die Daten und ein Zähler, keine Inhalte und keine IP-Adresse. Ordnen Sie einen Namen einem Dienst zu (er erscheint dann im Reiter „Details“) oder ignorieren Sie ihn. Änderungen leeren den Seiten-Cache.</target>
+      </trans-unit>
+      <trans-unit id="uc.col.name">
+        <source>Name</source>
+        <target>Name</target>
+      </trans-unit>
+      <trans-unit id="uc.col.type">
+        <source>Type</source>
+        <target>Art</target>
+      </trans-unit>
+      <trans-unit id="uc.col.first">
+        <source>First reported</source>
+        <target>Zuerst gemeldet</target>
+      </trans-unit>
+      <trans-unit id="uc.col.last">
+        <source>Last reported</source>
+        <target>Zuletzt gemeldet</target>
+      </trans-unit>
+      <trans-unit id="uc.col.hits">
+        <source>Reports</source>
+        <target>Meldungen</target>
+      </trans-unit>
+      <trans-unit id="uc.col.status">
+        <source>Status</source>
+        <target>Status</target>
+      </trans-unit>
+      <trans-unit id="uc.col.action">
+        <source>Action</source>
+        <target>Aktion</target>
+      </trans-unit>
+      <trans-unit id="uc.type.c">
+        <source>Cookie</source>
+        <target>Cookie</target>
+      </trans-unit>
+      <trans-unit id="uc.type.l">
+        <source>Local Storage</source>
+        <target>Local Storage</target>
+      </trans-unit>
+      <trans-unit id="uc.type.s">
+        <source>Session Storage</source>
+        <target>Session Storage</target>
+      </trans-unit>
+      <trans-unit id="uc.status.0">
+        <source>New</source>
+        <target>Neu</target>
+      </trans-unit>
+      <trans-unit id="uc.status.1">
+        <source>Assigned</source>
+        <target>Zugeordnet</target>
+      </trans-unit>
+      <trans-unit id="uc.status.2">
+        <source>Ignored</source>
+        <target>Ignoriert</target>
+      </trans-unit>
+      <trans-unit id="uc.service">
+        <source>Service for %s</source>
+        <target>Dienst für %s</target>
+      </trans-unit>
+      <trans-unit id="uc.assign">
+        <source>Assign</source>
+        <target>Zuordnen</target>
+      </trans-unit>
+      <trans-unit id="uc.ignore">
+        <source>Ignore</source>
+        <target>Ignorieren</target>
+      </trans-unit>
+      <trans-unit id="uc.reset">
+        <source>Reset</source>
+        <target>Zurücksetzen</target>
+      </trans-unit>
+      <trans-unit id="uc.delete">
+        <source>Delete</source>
+        <target>Löschen</target>
+      </trans-unit>
+      <trans-unit id="uc.empty">
+        <source>No unclassified names reported.</source>
+        <target>Keine nicht zugeordneten Namen gemeldet.</target>
+      </trans-unit>
+      <trans-unit id="uc.done.assign">
+        <source>Assigned. The name now appears in the dialog.</source>
+        <target>Zugeordnet. Der Name erscheint jetzt im Dialog.</target>
+      </trans-unit>
+      <trans-unit id="uc.done.ignore">
+        <source>Ignored. The name is no longer reported.</source>
+        <target>Ignoriert. Der Name wird nicht mehr gemeldet.</target>
+      </trans-unit>
+      <trans-unit id="uc.done.reset">
+        <source>Reset to "new".</source>
+        <target>Auf „neu“ zurückgesetzt.</target>
+      </trans-unit>
+      <trans-unit id="uc.done.delete">
+        <source>Deleted.</source>
+        <target>Gelöscht.</target>
+      </trans-unit>
+      <trans-unit id="warn.title">
+        <source>Check the setting "services" (dialog tab "Details")</source>
+        <target>Einstellung „services“ prüfen (Reiter „Details“ im Dialog)</target>
+      </trans-unit>
+      <trans-unit id="warn.key">
+        <source>Site %1$s: unknown service "%2$s" – ignored.</source>
+        <target>Site %1$s: unbekannter Dienst „%2$s“ – wird ignoriert.</target>
+      </trans-unit>
+      <trans-unit id="warn.category">
+        <source>Site %1$s: invalid category in "%2$s" – the catalog value "%3$s" is used. Allowed: necessary, preferences, statistics, marketing.</source>
+        <target>Site %1$s: ungültige Kategorie in „%2$s“ – der Katalogwert „%3$s“ wird verwendet. Erlaubt: necessary, preferences, statistics, marketing.</target>
+      </trans-unit>
+      <trans-unit id="scan.title">
+        <source>Site scan</source>
+        <target>Website-Prüfung</target>
+      </trans-unit>
+      <trans-unit id="scan.intro">
+        <source>Fetches up to 40 pages of the site from the server (start page of every language and the newest standard pages), finds third-party resources and tracking snippets and suggests the matching services of the catalog. Only the own host is fetched; nothing is sent to Mignuti or to third parties. Also available as console command mignuti-consent:scan (schedulable).</source>
+        <target>Ruft bis zu 40 Seiten der Website vom Server ab (Startseite jeder Sprache und die neuesten Standardseiten), findet Inhalte von Drittanbietern und Tracking-Code und schlägt die passenden Dienste aus dem Katalog vor. Abgerufen wird nur der eigene Host; nichts geht an Mignuti oder Dritte. Auch als Konsolenbefehl mignuti-consent:scan (im Scheduler planbar).</target>
+      </trans-unit>
+      <trans-unit id="scan.start">
+        <source>Start scan</source>
+        <target>Prüfung starten</target>
+      </trans-unit>
+      <trans-unit id="scan.again">
+        <source>Scan again</source>
+        <target>Erneut prüfen</target>
+      </trans-unit>
+      <trans-unit id="scan.running">
+        <source>Scan in progress</source>
+        <target>Prüfung läuft</target>
+      </trans-unit>
+      <trans-unit id="scan.progress">
+        <source>%1$s of %2$s pages scanned</source>
+        <target>%1$s von %2$s Seiten geprüft</target>
+      </trans-unit>
+      <trans-unit id="scan.continue">
+        <source>Continue</source>
+        <target>Weiter</target>
+      </trans-unit>
+      <trans-unit id="scan.meta">
+        <source>Last scan: %1$s · %2$s pages scanned, %3$s not reachable.</source>
+        <target>Letzte Prüfung: %1$s · %2$s Seiten geprüft, %3$s nicht erreichbar.</target>
+      </trans-unit>
+      <trans-unit id="scan.none">
+        <source>No page could be fetched. The server must be able to reach its own site base URL (loopback, DNS, firewall). Alternatively add the services by hand in the setting "services".</source>
+        <target>Keine Seite konnte abgerufen werden. Der Server muss die eigene Basis-URL der Site erreichen können (Loopback, DNS, Firewall). Alternativ die Dienste von Hand in der Einstellung „services“ eintragen.</target>
+      </trans-unit>
+      <trans-unit id="scan.error.base">
+        <source>The site base has no host name. The scan needs an absolute base URL (e.g. https://www.example.org/).</source>
+        <target>Die Basis-URL der Site hat keinen Hostnamen. Die Prüfung braucht eine absolute Basis-URL (z. B. https://www.example.org/).</target>
+      </trans-unit>
+      <trans-unit id="scan.found">
+        <source>Services found</source>
+        <target>Gefundene Dienste</target>
+      </trans-unit>
+      <trans-unit id="scan.found.none">
+        <source>No service of the catalog found.</source>
+        <target>Kein Dienst aus dem Katalog gefunden.</target>
+      </trans-unit>
+      <trans-unit id="scan.found.intro.site">
+        <source>Select the services and check the category. "Take over" adds them to the setting "services" in the site settings (config/sites/…/settings.yaml).</source>
+        <target>Dienste auswählen und Kategorie prüfen. „Übernehmen“ ergänzt sie in der Einstellung „services“ der Site-Einstellungen (config/sites/…/settings.yaml).</target>
+      </trans-unit>
+      <trans-unit id="scan.found.intro.constants">
+        <source>Select the services and check the category. "Take over" adds them to the constant plugin.tx_mignuticonsent.services of the root TypoScript template.</source>
+        <target>Dienste auswählen und Kategorie prüfen. „Übernehmen“ ergänzt sie in der Konstante plugin.tx_mignuticonsent.services des Root-TypoScript-Templates.</target>
+      </trans-unit>
+      <trans-unit id="scan.found.intro.none">
+        <source>No TypoScript root template and no site settings found: enter the services by hand in the setting "services".</source>
+        <target>Weder Root-TypoScript-Template noch Site-Einstellungen gefunden: Dienste von Hand in der Einstellung „services“ eintragen.</target>
+      </trans-unit>
+      <trans-unit id="scan.col.take">
+        <source>Take over</source>
+        <target>Übernehmen</target>
+      </trans-unit>
+      <trans-unit id="scan.col.service">
+        <source>Service</source>
+        <target>Dienst</target>
+      </trans-unit>
+      <trans-unit id="scan.col.category">
+        <source>Category</source>
+        <target>Kategorie</target>
+      </trans-unit>
+      <trans-unit id="scan.col.found">
+        <source>Found on</source>
+        <target>Gefunden auf</target>
+      </trans-unit>
+      <trans-unit id="scan.col.evidence">
+        <source>Evidence</source>
+        <target>Fundstelle</target>
+      </trans-unit>
+      <trans-unit id="scan.col.host">
+        <source>Host</source>
+        <target>Host</target>
+      </trans-unit>
+      <trans-unit id="scan.col.probably">
+        <source>Probably</source>
+        <target>Vermutlich</target>
+      </trans-unit>
+      <trans-unit id="scan.configured">
+        <source>Configured</source>
+        <target>Eingetragen</target>
+      </trans-unit>
+      <trans-unit id="scan.catFor">
+        <source>Category for %s</source>
+        <target>Kategorie für %s</target>
+      </trans-unit>
+      <trans-unit id="scan.pages">
+        <source>%s page(s)</source>
+        <target>%s Seite(n)</target>
+      </trans-unit>
+      <trans-unit id="scan.apply">
+        <source>Take over selected services</source>
+        <target>Ausgewählte Dienste übernehmen</target>
+      </trans-unit>
+      <trans-unit id="scan.done.site">
+        <source>Services taken over into the site settings. The page cache was cleared.</source>
+        <target>Dienste in die Site-Einstellungen übernommen. Der Seiten-Cache wurde geleert.</target>
+      </trans-unit>
+      <trans-unit id="scan.done.constants">
+        <source>Services taken over into the constants of the root template. The page cache was cleared.</source>
+        <target>Dienste in die Konstanten des Root-Templates übernommen. Der Seiten-Cache wurde geleert.</target>
+      </trans-unit>
+      <trans-unit id="scan.done.none">
+        <source>Nothing taken over (no service selected or no place to store the setting).</source>
+        <target>Nichts übernommen (kein Dienst ausgewählt oder kein Ort für die Einstellung).</target>
+      </trans-unit>
+      <trans-unit id="scan.hosts">
+        <source>Other third-party hosts</source>
+        <target>Weitere Drittanbieter-Hosts</target>
+      </trans-unit>
+      <trans-unit id="scan.hosts.intro">
+        <source>The pages load resources from these hosts, which no catalog service covers. Check each one: host it locally, block it or add it as an own service (setting "customServices").</source>
+        <target>Die Seiten laden Inhalte von diesen Hosts, die kein Katalog-Dienst abdeckt. Jeden prüfen: lokal einbinden, blockieren oder als eigenen Dienst eintragen (Einstellung „customServices“).</target>
+      </trans-unit>
+      <trans-unit id="scan.hosts.none">
+        <source>No other third-party resources found.</source>
+        <target>Keine weiteren Inhalte von Drittanbietern gefunden.</target>
+      </trans-unit>
+      <trans-unit id="scan.csv">
+        <source>Download result as CSV</source>
+        <target>Ergebnis als CSV herunterladen</target>
+      </trans-unit>
+      <trans-unit id="scan.cat.necessary">
+        <source>Necessary</source>
+        <target>Notwendig</target>
+      </trans-unit>
+      <trans-unit id="scan.cat.preferences">
+        <source>Preferences</source>
+        <target>Komfort</target>
+      </trans-unit>
+      <trans-unit id="scan.cat.statistics">
+        <source>Statistics</source>
+        <target>Statistik</target>
+      </trans-unit>
+      <trans-unit id="scan.cat.marketing">
+        <source>Marketing</source>
+        <target>Marketing</target>
+      </trans-unit>
+      <trans-unit id="ce.table">
+        <source>Cookie table (Mignuti Consent)</source>
+        <target>Cookie-Tabelle (Mignuti Consent)</target>
+      </trans-unit>
+      <trans-unit id="ce.table.description">
+        <source>Services, cookies and storage items in use per category, with legal basis and privacy links – for the privacy policy. Updates itself with the setting "services".</source>
+        <target>Eingesetzte Dienste, Cookies und Speichereinträge je Kategorie mit Rechtsgrundlage und Datenschutz-Links – für die Datenschutzerklärung. Aktualisiert sich mit der Einstellung „services“.</target>
+      </trans-unit>
+      <trans-unit id="ce.tabletext">
+        <source>Cookie table with text (Mignuti Consent)</source>
+        <target>Cookie-Tabelle mit Text (Mignuti Consent)</target>
+      </trans-unit>
+      <trans-unit id="ce.tabletext.description">
+        <source>Like the cookie table, plus a paragraph per service as a draft for the privacy policy (check and complete it).</source>
+        <target>Wie die Cookie-Tabelle, dazu ein Absatz je Dienst als Entwurf für die Datenschutzerklärung (prüfen und ergänzen).</target>
+      </trans-unit>
+      <trans-unit id="import.title">
+        <source>Import from another consent tool</source>
+        <target>Import aus einem anderen Consent-Tool</target>
+      </trans-unit>
+      <trans-unit id="import.intro">
+        <source>Takes over the services with their cookies from Cookiebot (the public configuration of your domain group, read on the server) or from sg_cookie_optin (its tables of this site). Known services become catalog entries, all others own services. The other tool is not changed. You see a preview first.</source>
+        <target>Übernimmt die Dienste mit ihren Cookies aus Cookiebot (die öffentliche Konfiguration Ihrer Domain-Gruppe, auf dem Server gelesen) oder aus sg_cookie_optin (seine Tabellen dieser Site). Bekannte Dienste werden Katalog-Einträge, alle anderen eigene Dienste. Das andere Tool wird nicht verändert. Sie sehen zuerst eine Vorschau.</target>
+      </trans-unit>
+      <trans-unit id="import.source">
+        <source>Source</source>
+        <target>Quelle</target>
+      </trans-unit>
+      <trans-unit id="import.source.cookiebot">
+        <source>Cookiebot</source>
+        <target>Cookiebot</target>
+      </trans-unit>
+      <trans-unit id="import.source.sg">
+        <source>sg_cookie_optin</source>
+        <target>sg_cookie_optin</target>
+      </trans-unit>
+      <trans-unit id="import.cbid">
+        <source>Cookiebot domain group ID</source>
+        <target>Cookiebot-Domaingruppen-ID</target>
+      </trans-unit>
+      <trans-unit id="import.referer">
+        <source>Domain in Cookiebot (optional)</source>
+        <target>Domain in Cookiebot (optional)</target>
+      </trans-unit>
+      <trans-unit id="import.cbid.help">
+        <source>Only for Cookiebot: the ID from data-cbid of the Cookiebot script (36 characters). Cookiebot answers only for a domain of the group; without an entry the domain of this site is used.</source>
+        <target>Nur für Cookiebot: die ID aus data-cbid des Cookiebot-Skripts (36 Zeichen). Cookiebot antwortet nur für eine Domain der Gruppe; ohne Eintrag wird die Domain dieser Site verwendet.</target>
+      </trans-unit>
+      <trans-unit id="import.preview">
+        <source>Show preview</source>
+        <target>Vorschau anzeigen</target>
+      </trans-unit>
+      <trans-unit id="import.found">
+        <source>Services found</source>
+        <target>Gefundene Dienste</target>
+      </trans-unit>
+      <trans-unit id="import.col.target">
+        <source>Becomes</source>
+        <target>Wird zu</target>
+      </trans-unit>
+      <trans-unit id="import.col.cookies">
+        <source>Cookies</source>
+        <target>Cookies</target>
+      </trans-unit>
+      <trans-unit id="import.target.catalog">
+        <source>Catalog: %s</source>
+        <target>Katalog: %s</target>
+      </trans-unit>
+      <trans-unit id="import.target.own">
+        <source>Own service</source>
+        <target>Eigener Dienst</target>
+      </trans-unit>
+      <trans-unit id="import.texts">
+        <source>Take over banner title and text ("%s")</source>
+        <target>Banner-Titel und -Text übernehmen („%s“)</target>
+      </trans-unit>
+      <trans-unit id="import.color">
+        <source>Take over the accent colour %s (text colours are corrected to WCAG AA contrast)</source>
+        <target>Akzentfarbe %s übernehmen (Textfarben werden auf WCAG-AA-Kontrast korrigiert)</target>
+      </trans-unit>
+      <trans-unit id="import.apply">
+        <source>Import selected</source>
+        <target>Auswahl importieren</target>
+      </trans-unit>
+      <trans-unit id="import.done.preview">
+        <source>Preview ready – check the list below and import.</source>
+        <target>Vorschau bereit – prüfen Sie die Liste unten und importieren Sie.</target>
+      </trans-unit>
+      <trans-unit id="import.done.empty">
+        <source>No services found in the source.</source>
+        <target>In der Quelle wurden keine Dienste gefunden.</target>
+      </trans-unit>
+      <trans-unit id="import.done.error">
+        <source>The source could not be read (check the ID and the domain).</source>
+        <target>Die Quelle konnte nicht gelesen werden (ID und Domain prüfen).</target>
+      </trans-unit>
+      <trans-unit id="import.done.applied">
+        <source>Imported: %1$s catalog services and %2$s own services. Check the settings, then remove the other consent tool.</source>
+        <target>Importiert: %1$s Katalog-Dienste und %2$s eigene Dienste. Prüfen Sie die Einstellungen und entfernen Sie danach das andere Consent-Tool.</target>
+      </trans-unit>
+      <trans-unit id="tabs.label">
+        <source>Areas of the module</source>
+        <target>Bereiche des Moduls</target>
+      </trans-unit>
+      <trans-unit id="tab.overview">
+        <source>Overview</source>
+        <target>Übersicht</target>
+      </trans-unit>
+      <trans-unit id="tab.log">
+        <source>Consent proofs</source>
+        <target>Nachweise</target>
+      </trans-unit>
+      <trans-unit id="tab.services">
+        <source>Services &amp; cookies</source>
+        <target>Dienste &amp; Cookies</target>
+      </trans-unit>
+      <trans-unit id="tab.scan">
+        <source>Site scan</source>
+        <target>Website-Prüfung</target>
+      </trans-unit>
+      <trans-unit id="tab.import">
+        <source>Import</source>
+        <target>Import</target>
+      </trans-unit>
+      <trans-unit id="site.select">
+        <source>Site</source>
+        <target>Site</target>
+      </trans-unit>
+      <trans-unit id="site.show">
+        <source>Show</source>
+        <target>Anzeigen</target>
+      </trans-unit>
+      <trans-unit id="cards.label">
+        <source>Status</source>
+        <target>Status</target>
+      </trans-unit>
+      <trans-unit id="card.banner">
+        <source>Banner</source>
+        <target>Banner</target>
+      </trans-unit>
+      <trans-unit id="card.banner.on">
+        <source>Active, banner version %1$s</source>
+        <target>Aktiv, Banner-Version %1$s</target>
+      </trans-unit>
+      <trans-unit id="card.banner.off">
+        <source>Switched off (setting "enable")</source>
+        <target>Ausgeschaltet (Einstellung „enable“)</target>
+      </trans-unit>
+      <trans-unit id="card.banner.view">
+        <source>View banner</source>
+        <target>Banner ansehen</target>
+      </trans-unit>
+      <trans-unit id="newWindow">
+        <source>opens in a new window</source>
+        <target>öffnet in neuem Fenster</target>
+      </trans-unit>
+      <trans-unit id="settings.link">
+        <source>Change settings</source>
+        <target>Einstellungen ändern</target>
+      </trans-unit>
+      <trans-unit id="settings.hint.site">
+        <source>Settings: Site Management → Settings, site "%1$s"</source>
+        <target>Einstellungen: Site-Verwaltung → Einstellungen, Site „%1$s“</target>
+      </trans-unit>
+      <trans-unit id="settings.hint.yaml">
+        <source>Settings: file config/sites/%1$s/settings.yaml</source>
+        <target>Einstellungen: Datei config/sites/%1$s/settings.yaml</target>
+      </trans-unit>
+      <trans-unit id="settings.hint.constants">
+        <source>Settings: Web → Template → Constant Editor on the root page, category "Mignuti Consent"</source>
+        <target>Einstellungen: Web → Template → Konstanten-Editor auf der Root-Seite, Kategorie „Mignuti Consent“</target>
+      </trans-unit>
+      <trans-unit id="settings.hint.none">
+        <source>No settings found for this site: add the site set "Mignuti Consent" or the static template.</source>
+        <target>Für diese Site sind keine Einstellungen zu finden: Site Set „Mignuti Consent“ oder das statische Template einbinden.</target>
+      </trans-unit>
+      <trans-unit id="card.rate">
+        <source>Consent rate (30 days)</source>
+        <target>Zustimmungsrate (30 Tage)</target>
+      </trans-unit>
+      <trans-unit id="card.rate.of">
+        <source>%1$s of %2$s decisions "Accept all"</source>
+        <target>%1$s von %2$s Entscheidungen „Alle akzeptieren“</target>
+      </trans-unit>
+      <trans-unit id="card.rate.none">
+        <source>No decisions in the last 30 days.</source>
+        <target>Keine Entscheidungen in den letzten 30 Tagen.</target>
+      </trans-unit>
+      <trans-unit id="card.services">
+        <source>Services</source>
+        <target>Dienste</target>
+      </trans-unit>
+      <trans-unit id="card.services.count">
+        <source>%1$s catalog services, %2$s own services</source>
+        <target>%1$s Dienste aus dem Katalog, %2$s eigene Dienste</target>
+      </trans-unit>
+      <trans-unit id="card.services.unknown">
+        <source>%1$s unknown cookies to check</source>
+        <target>%1$s unbekannte Cookies zu prüfen</target>
+      </trans-unit>
+      <trans-unit id="card.services.noUnknown">
+        <source>No unknown cookies.</source>
+        <target>Keine unbekannten Cookies.</target>
+      </trans-unit>
+      <trans-unit id="card.scan">
+        <source>Last site scan</source>
+        <target>Letzte Website-Prüfung</target>
+      </trans-unit>
+      <trans-unit id="card.scan.never">
+        <source>Not scanned yet</source>
+        <target>Noch nicht geprüft</target>
+      </trans-unit>
+      <trans-unit id="card.scan.running">
+        <source>Scan running</source>
+        <target>Prüfung läuft</target>
+      </trans-unit>
+      <trans-unit id="card.scan.done">
+        <source>Done</source>
+        <target>Abgeschlossen</target>
+      </trans-unit>
+      <trans-unit id="card.scan.new">
+        <source>%1$s new services found</source>
+        <target>%1$s neue Dienste gefunden</target>
+      </trans-unit>
+      <trans-unit id="chart.title">
+        <source>Decisions per day, last 30 days</source>
+        <target>Entscheidungen pro Tag, letzte 30 Tage</target>
+      </trans-unit>
+      <trans-unit id="chart.empty">
+        <source>No decisions in this period.</source>
+        <target>In diesem Zeitraum gibt es keine Entscheidungen.</target>
+      </trans-unit>
+      <trans-unit id="chart.table">
+        <source>Decisions per day (data of the chart)</source>
+        <target>Entscheidungen pro Tag (Daten des Diagramms)</target>
+      </trans-unit>
+      <trans-unit id="stats.rate">
+        <source>Consent rate</source>
+        <target>Zustimmungsrate</target>
+      </trans-unit>
+      <trans-unit id="renew.title">
+        <source>Ask all visitors again</source>
+        <target>Alle Besucher erneut fragen</target>
+      </trans-unit>
+      <trans-unit id="renew.intro">
+        <source>Raises the banner version of site "%1$s" (now %2$s) by one. Every visitor then sees the banner again and decides anew – for example after adding new services. Earlier consents stay in the log.</source>
+        <target>Erhöht die Banner-Version der Site „%1$s“ (jetzt %2$s) um eins. Alle Besucher sehen den Banner dann erneut und entscheiden neu – zum Beispiel nach dem Eintragen neuer Dienste. Frühere Einwilligungen bleiben in den Nachweisen.</target>
+      </trans-unit>
+      <trans-unit id="renew.confirm">
+        <source>Yes, ask all visitors of site "%1$s" again</source>
+        <target>Ja, alle Besucher der Site „%1$s“ erneut fragen</target>
+      </trans-unit>
+      <trans-unit id="renew.button">
+        <source>Ask everyone again</source>
+        <target>Alle erneut fragen</target>
+      </trans-unit>
+      <trans-unit id="renew.done.ok">
+        <source>Done: banner version is now %1$s. The page cache was flushed.</source>
+        <target>Erledigt: Die Banner-Version ist jetzt %1$s. Der Seiten-Cache wurde geleert.</target>
+      </trans-unit>
+      <trans-unit id="renew.done.error">
+        <source>The banner version could not be saved (no site settings and no root template found).</source>
+        <target>Die Banner-Version konnte nicht gespeichert werden (keine Site-Einstellungen und kein Root-Template gefunden).</target>
+      </trans-unit>
+      <trans-unit id="renew.done.confirm">
+        <source>Nothing changed: please tick the confirmation first.</source>
+        <target>Nichts geändert: Bitte zuerst die Bestätigung ankreuzen.</target>
+      </trans-unit>
+      <trans-unit id="svc.title">
+        <source>Services in the banner</source>
+        <target>Dienste im Banner</target>
+      </trans-unit>
+      <trans-unit id="svc.intro">
+        <source>Services that the consent dialog and the cookie table of site "%1$s" list, per category.</source>
+        <target>Diese Dienste nennen der Einwilligungsdialog und die Cookie-Tabelle der Site „%1$s“, je Kategorie.</target>
+      </trans-unit>
+      <trans-unit id="svc.col.provider">
+        <source>Provider</source>
+        <target>Anbieter</target>
+      </trans-unit>
+      <trans-unit id="svc.col.cookies">
+        <source>Cookies and storage (name – type, duration)</source>
+        <target>Cookies und Speicher (Name – Typ, Laufzeit)</target>
+      </trans-unit>
+      <trans-unit id="svc.col.origin">
+        <source>Source</source>
+        <target>Herkunft</target>
+      </trans-unit>
+      <trans-unit id="svc.origin.catalog">
+        <source>Catalog</source>
+        <target>Katalog</target>
+      </trans-unit>
+      <trans-unit id="svc.origin.custom">
+        <source>Own service</source>
+        <target>Eigener Dienst</target>
+      </trans-unit>
+      <trans-unit id="svc.none">
+        <source>No services in this category.</source>
+        <target>In dieser Kategorie sind keine Dienste eingetragen.</target>
+      </trans-unit>
+      <trans-unit id="svc.disabled">
+        <source>This category is switched off in the settings and not offered.</source>
+        <target>Diese Kategorie ist in den Einstellungen ausgeschaltet und wird nicht angeboten.</target>
+      </trans-unit>
+      <trans-unit id="schedule.title">
+        <source>Scan regularly with a mail report</source>
+        <target>Regelmäßig prüfen mit Bericht per Mail</target>
+      </trans-unit>
+      <trans-unit id="schedule.intro">
+        <source>The scheduler runs the site scan, for example monthly, and mails a short report: services found that are not configured yet, unknown third-party hosts, number of pages scanned.</source>
+        <target>Der Planer führt die Website-Prüfung aus, zum Beispiel monatlich, und schickt einen kurzen Bericht per Mail: gefundene Dienste, die noch nicht eingetragen sind, unbekannte Drittanbieter-Hosts, Zahl der geprüften Seiten.</target>
+      </trans-unit>
+      <trans-unit id="schedule.step1">
+        <source>System → Scheduler → add task, class "Execute console commands", frequency e.g. monthly (cron 0 6 1 * *).</source>
+        <target>System → Planer → Aufgabe hinzufügen, Klasse „Konsolenbefehle ausführen“, Häufigkeit z. B. monatlich (Cron 0 6 1 * *).</target>
+      </trans-unit>
+      <trans-unit id="schedule.step2">
+        <source>Command "mignuti-consent:scan", save once, then enter the argument site = %1$s.</source>
+        <target>Befehl „mignuti-consent:scan“ wählen, einmal speichern, dann das Argument site = %1$s eintragen.</target>
+      </trans-unit>
+      <trans-unit id="schedule.step3">
+        <source>Tick the option "mail" and enter the addresses (several separated by commas). Save.</source>
+        <target>Die Option „mail“ ankreuzen und die Adressen eintragen (mehrere durch Komma getrennt). Speichern.</target>
+      </trans-unit>
+      <trans-unit id="schedule.cli">
+        <source>The same on the command line (e.g. as a cron job):</source>
+        <target>Dasselbe auf der Kommandozeile (z. B. als Cronjob):</target>
+      </trans-unit>
+      <trans-unit id="schedule.sender">
+        <source>Sender of the report: %1$s</source>
+        <target>Absender des Berichts: %1$s</target>
+      </trans-unit>
+      <trans-unit id="schedule.noSender">
+        <source>No sender address configured: set Admin Tools → Settings → Configure Installation-Wide Options → MAIL → defaultMailFromAddress, otherwise the report cannot be sent (the command then ends with an error).</source>
+        <target>Keine Absenderadresse eingerichtet: Admin-Werkzeuge → Einstellungen → „Configure Installation-Wide Options“ → MAIL → defaultMailFromAddress setzen, sonst kann der Bericht nicht verschickt werden (der Befehl endet dann mit Fehler).</target>
+      </trans-unit>
+      <trans-unit id="filter.action.all">
+        <source>All actions</source>
+        <target>Alle Aktionen</target>
+      </trans-unit>
+      <trans-unit id="filter.action.accept">
+        <source>Accepted all</source>
+        <target>Alle akzeptiert</target>
+      </trans-unit>
+      <trans-unit id="filter.action.reject">
+        <source>Rejected</source>
+        <target>Abgelehnt</target>
+      </trans-unit>
+      <trans-unit id="filter.action.save">
+        <source>Saved selection</source>
+        <target>Auswahl gespeichert</target>
+      </trans-unit>
+      <trans-unit id="filter.action.api">
+        <source>Via API</source>
+        <target>Über API</target>
+      </trans-unit>
+      <trans-unit id="filter.action.implied">
+        <source>Implied</source>
+        <target>Stillschweigend</target>
+      </trans-unit>
+      <trans-unit id="card.scan.auth">
+        <source>Pages answered 401/403 (login, e.g. Basic Auth) – see tab "Site scan".</source>
+        <target>Seiten antworteten mit 401/403 (Anmeldung, z. B. Basic Auth) – siehe Reiter „Website-Prüfung“.</target>
+      </trans-unit>
+      <trans-unit id="scan.auth">
+        <source>Some pages asked for a login (HTTP 401/403, e.g. Basic Auth on a staging system), so they could not be checked. The scan fetches the pages from the server like a visitor without credentials. Run it on the live system, or allow the server's own IP address in the protection. The services in tab "Services &amp; cookies" come from the settings and are not affected.</source>
+        <target>Einige Seiten verlangten eine Anmeldung (HTTP 401/403, z. B. Basic Auth auf einem Stage-System) und konnten deshalb nicht geprüft werden. Die Prüfung ruft die Seiten vom Server aus wie ein Besucher ohne Zugangsdaten ab. Führen Sie sie auf dem Live-System aus oder lassen Sie die eigene IP-Adresse des Servers im Zugriffsschutz zu. Die Dienste im Reiter „Dienste &amp; Cookies“ stammen aus den Einstellungen und sind davon nicht betroffen.</target>
+      </trans-unit>
+      <trans-unit id="svc.source.site">
+        <source>Source: site settings of the site.</source>
+        <target>Quelle: Site-Einstellungen der Site.</target>
+      </trans-unit>
+      <trans-unit id="svc.source.typoscript">
+        <source>Source: effective TypoScript constants of the root page (template record, static templates, files included with @import, conditions for the current application context).</source>
+        <target>Quelle: wirksame TypoScript-Konstanten der Root-Seite (Template-Datensatz, statische Templates, per @import eingebundene Dateien, Bedingungen für den aktuellen Application Context).</target>
+      </trans-unit>
+      <trans-unit id="svc.source.unknown">
+        <source>The TypoScript constants of the root page could not be evaluated – the list may be incomplete. The banner on the website shows the authoritative list.</source>
+        <target>Die TypoScript-Konstanten der Root-Seite konnten nicht ausgewertet werden – die Liste kann unvollständig sein. Maßgeblich ist der Banner auf der Website.</target>
+      </trans-unit>
+      <trans-unit id="renew.done.shadowed">
+        <source>The banner version %1$s was written into the constants of the root template, but another constant set later (e.g. in a site package file or a condition) overrides it. Change configVersion there.</source>
+        <target>Die Banner-Version %1$s wurde in die Konstanten des Root-Templates geschrieben, eine später gesetzte Konstante (z. B. in einer Datei des Sitepackages oder in einer Bedingung) überschreibt sie aber. Ändern Sie configVersion dort.</target>
+      </trans-unit>
+      <trans-unit id="brand.footer.by">
+        <source>a product of</source>
+        <target>ein Produkt von</target>
+      </trans-unit>
+      <trans-unit id="brand.footer.help">
+        <source>Help &amp; contact</source>
+        <target>Hilfe &amp; Kontakt</target>
+      </trans-unit>
+    </body>
+  </file>
+</xliff>

@@ -1,0 +1,33 @@
+{
+  "name": "mignuti/typo3-consent",
+  "type": "typo3-cms-extension",
+  "description": "Mignuti Consent - Self-hosted, lightweight cookie consent banner for TYPO3: opt-in categories, Google Consent Mode v2, consent log without IP addresses, accessible dialog and a Cookiebot compatibility mode. Configured via site set or static template.",
+  "keywords": ["TYPO3", "extension", "cookie consent", "cookie banner", "GDPR", "DSGVO", "TDDDG", "consent mode", "Cookiebot", "site set"],
+  "license": "GPL-2.0-or-later",
+  "authors": [
+    {
+      "name": "Mignuti Media (Eduard Ditler)",
+      "email": "media@mignuti.com",
+      "homepage": "https://mignuti.com",
+      "role": "Developer"
+    }
+  ],
+  "support": {
+    "email": "media@mignuti.com"
+  },
+  "require": {
+    "php": "^8.1",
+    "typo3/cms-core": "^11.5 || ^12.4 || ^13.4 || ^14.3",
+    "typo3/cms-frontend": "^11.5 || ^12.4 || ^13.4 || ^14.3"
+  },
+  "autoload": {
+    "psr-4": {
+      "Mignuti\\Consent\\": "Classes/"
+    }
+  },
+  "extra": {
+    "typo3/cms": {
+      "extension-key": "mignuti_consent"
+    }
+  }
+}

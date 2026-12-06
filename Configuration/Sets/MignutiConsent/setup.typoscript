@@ -1,0 +1,3 @@
+# Site set (TYPO3 13.4+): the same TypoScript as the static template; the renderer reads the site settings
+# of this set directly (plugin.tx_mignuticonsent.*).
+@import 'EXT:mignuti_consent/Configuration/TypoScript/setup.typoscript'

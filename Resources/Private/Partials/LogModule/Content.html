@@ -1,0 +1,672 @@
+<html xmlns:f="http://typo3.org/ns/TYPO3/CMS/Fluid/ViewHelpers" data-namespace-typo3-fluid="true">
+<f:variable name="ll" value="LLL:EXT:mignuti_consent/Resources/Private/Language/locallang.xlf:" />
+
+<h1><f:translate key="{ll}module.title" /></h1>
+<p><f:translate key="{ll}module.intro" /></p>
+<f:if condition="{setupMissing}">
+    <div class="alert alert-danger callout callout-danger" role="alert" id="mc-setup-missing">
+        <p class="h4 mt-0"><strong><f:translate key="{ll}setup.missing.title" /></strong></p>
+        <p class="mb-0"><f:translate key="{ll}setup.missing.text" /></p>
+    </div>
+</f:if>
+
+<f:if condition="{site.multi}">
+    <form method="get" action="{moduleUrl}" class="d-flex flex-wrap align-items-end gap-2 mb-3 form-inline" id="mc-site-form">
+        <f:for each="{hiddenFields}" as="h"><input type="hidden" name="{h.name}" value="{h.value}"></f:for>
+        <input type="hidden" name="tab" value="{tab}">
+        <div>
+            <label for="mc-site-select" class="form-label"><f:translate key="{ll}site.select" /></label>
+            <select id="mc-site-select" name="scan_site" class="form-select form-control">
+                <f:for each="{site.options}" as="o"><option value="{o.value}"{f:if(condition: o.selected, then: ' selected')}>{o.value}</option></f:for>
+            </select>
+        </div>
+        <button type="submit" class="btn btn-default"><f:translate key="{ll}site.show" /></button>
+    </form>
+</f:if>
+
+<ul class="row list-unstyled mc-cards" id="mc-cards" aria-label="{f:translate(key: '{ll}cards.label')}">
+    <li class="col-sm-6 col-lg-3 mb-3" id="mc-card-banner">
+        <div class="card panel panel-default h-100"><div class="card-body panel-body">
+            <h2 class="h5 card-title"><f:translate key="{ll}card.banner" /></h2>
+            <p class="mb-1" data-mc-card="banner" data-mc-version="{site.version}">
+                <f:if condition="{site.enabled}">
+                    <f:then><f:translate key="{ll}card.banner.on" arguments="{0: site.version}" /></f:then>
+                    <f:else><strong><f:translate key="{ll}card.banner.off" /></strong></f:else>
+                </f:if>
+            </p>
+            <f:if condition="{site.bannerUrl}"><p class="mb-1"><a href="{site.bannerUrl}" target="_blank" rel="noopener" id="mc-banner-link"><f:translate key="{ll}card.banner.view" /><span class="visually-hidden sr-only"> (<f:translate key="{ll}newWindow" />)</span></a></p></f:if>
+            <p class="mb-0" id="mc-settings-link">
+                <f:if condition="{site.settings.url}">
+                    <f:then><a href="{site.settings.url}" data-mc-settings="{site.settings.hint}"><f:translate key="{ll}settings.link" /></a></f:then>
+                    <f:else><span class="text-muted" data-mc-settings="hint-{site.settings.hint}"><f:translate key="{ll}settings.hint.{site.settings.hint}" arguments="{0: site.id}" /></span></f:else>
+                </f:if>
+            </p>
+        </div></div>
+    </li>
+    <li class="col-sm-6 col-lg-3 mb-3" id="mc-card-rate">
+        <div class="card panel panel-default h-100"><div class="card-body panel-body">
+            <h2 class="h5 card-title"><f:translate key="{ll}card.rate" /></h2>
+            <f:if condition="{cards.decisions}">
+                <f:then>
+                    <p class="h2 mb-1" data-mc-card="rate" data-mc-rate="{cards.rate}">{cards.rate} %</p>
+                    <p class="mb-0"><f:translate key="{ll}card.rate.of" arguments="{0: cards.accept, 1: cards.decisions}" /></p>
+                </f:then>
+                <f:else><p class="mb-0" data-mc-card="rate" data-mc-rate=""><f:translate key="{ll}card.rate.none" /></p></f:else>
+            </f:if>
+        </div></div>
+    </li>
+    <li class="col-sm-6 col-lg-3 mb-3" id="mc-card-services">
+        <div class="card panel panel-default h-100"><div class="card-body panel-body">
+            <h2 class="h5 card-title"><f:translate key="{ll}card.services" /></h2>
+            <p class="mb-1" data-mc-card="services" data-mc-catalog="{cards.catalog}" data-mc-custom="{cards.custom}"><f:translate key="{ll}card.services.count" arguments="{0: cards.catalog, 1: cards.custom}" /></p>
+            <p class="mb-0" data-mc-card="unknown" data-mc-unknown="{cards.unknown}">
+                <f:if condition="{cards.unknown}">
+                    <f:then><strong><f:translate key="{ll}card.services.unknown" arguments="{0: cards.unknown}" /></strong></f:then>
+                    <f:else><f:translate key="{ll}card.services.noUnknown" /></f:else>
+                </f:if>
+            </p>
+        </div></div>
+    </li>
+    <li class="col-sm-6 col-lg-3 mb-3" id="mc-card-scan">
+        <div class="card panel panel-default h-100"><div class="card-body panel-body">
+            <h2 class="h5 card-title"><f:translate key="{ll}card.scan" /></h2>
+            <p class="mb-1" data-mc-card="scan" data-mc-scan-state="{cards.scan}">
+                <f:if condition="{cards.scanDate}">
+                    <f:then><time>{cards.scanDate}</time></f:then>
+                    <f:else><f:translate key="{ll}card.scan.{cards.scan}" /></f:else>
+                </f:if>
+            </p>
+            <f:if condition="{cards.scanNew}"><p class="mb-0"><strong><f:translate key="{ll}card.scan.new" arguments="{0: cards.scanNew}" /></strong></p></f:if>
+            <f:if condition="{cards.scanAuth}"><p class="mb-0" data-mc-scan-auth="1"><strong><f:translate key="{ll}card.scan.auth" /></strong></p></f:if>
+        </div></div>
+    </li>
+</ul>
+
+<nav aria-label="{f:translate(key: '{ll}tabs.label')}" class="mb-3">
+    <ul class="nav nav-tabs" id="mc-tabs">
+        <f:for each="{tabs}" as="t">
+            <li class="nav-item{f:if(condition: t.active, then: ' active')}">
+                <f:if condition="{t.active}">
+                    <f:then><a class="nav-link active" href="{t.url}" aria-current="page" data-mc-tab="{t.id}">{t.label}</a></f:then>
+                    <f:else><a class="nav-link" href="{t.url}" data-mc-tab="{t.id}">{t.label}</a></f:else>
+                </f:if>
+            </li>
+        </f:for>
+    </ul>
+</nav>
+
+<f:if condition="{tab} == 'overview'">
+<div id="mc-tab-overview">
+<section aria-labelledby="mc-stats-h" class="mb-4">
+    <h2 id="mc-stats-h"><f:translate key="{ll}stats.title" /></h2>
+    <f:if condition="{chart}">
+        <figure class="mb-3" id="mc-chart">
+            <svg xmlns="http://www.w3.org/2000/svg" role="img" aria-labelledby="mc-chart-title" viewBox="0 0 {chart.width} {chart.height}" width="{chart.width}" height="{chart.height}" preserveAspectRatio="xMinYMin meet" class="mc-chart mw-100 h-auto img-responsive" focusable="false">
+                <title id="mc-chart-title"><f:translate key="{ll}chart.title" /></title>
+                <f:for each="{chart.grid}" as="g">
+                    <line x1="{chart.left}" x2="{chart.right}" y1="{g.y}" y2="{g.y}" stroke="currentColor" stroke-opacity="0.25" stroke-width="1" />
+                    <text x="{chart.textX}" y="{g.textY}" text-anchor="end" font-size="11" fill="currentColor">{g.value}</text>
+                </f:for>
+                <f:for each="{chart.bars}" as="b">
+                    <g data-mc-bar="1">
+                        <title>{b.title}</title>
+                        <f:for each="{b.segments}" as="seg"><rect x="{b.x}" y="{seg.y}" width="{chart.barW}" height="{seg.h}" fill="{seg.fill}"><title>{seg.title}</title></rect></f:for>
+                        <f:if condition="{b.label}"><text x="{b.labelX}" y="{chart.labelY}" text-anchor="middle" font-size="11" fill="currentColor">{b.label}</text></f:if>
+                    </g>
+                </f:for>
+            </svg>
+            <figcaption>
+                <ul class="list-inline mb-0" id="mc-chart-legend">
+                    <f:for each="{chart.legend}" as="l">
+                        <li class="list-inline-item me-3"><svg xmlns="http://www.w3.org/2000/svg" width="12" height="12" viewBox="0 0 12 12" aria-hidden="true" focusable="false"><rect width="12" height="12" fill="{l.fill}" /></svg> {l.label}</li>
+                    </f:for>
+                </ul>
+                <f:if condition="{chart.empty}"><p class="mb-0" id="mc-chart-empty"><f:translate key="{ll}chart.empty" /></p></f:if>
+            </figcaption>
+        </figure>
+        <div class="visually-hidden sr-only" id="mc-chart-data">
+        <table id="mc-chart-table">
+            <caption><f:translate key="{ll}chart.table" /></caption>
+            <thead>
+                <tr>
+                    <th scope="col"><f:translate key="{ll}col.date" /></th>
+                    <f:for each="{chart.legend}" as="l"><th scope="col">{l.label}</th></f:for>
+                    <th scope="col"><f:translate key="{ll}stats.total" /></th>
+                </tr>
+            </thead>
+            <tbody>
+                <f:for each="{chart.rows}" as="r">
+                    <tr><th scope="row">{r.date}</th><f:for each="{r.values}" as="v"><td>{v}</td></f:for><td>{r.sum}</td></tr>
+                </f:for>
+            </tbody>
+        </table>
+        </div>
+    </f:if>
+    <table class="table table-bordered table-sm w-auto" id="mc-stats">
+        <caption class="visually-hidden sr-only"><f:translate key="{ll}stats.title" /></caption>
+        <thead>
+            <tr>
+                <th scope="col"><f:translate key="{ll}action.accept" /></th>
+                <th scope="col"><f:translate key="{ll}action.reject" /></th>
+                <th scope="col"><f:translate key="{ll}action.save" /></th>
+                <th scope="col"><f:translate key="{ll}action.api" /></th>
+                <f:if condition="{showImplied}"><th scope="col"><f:translate key="{ll}action.implied" /></th></f:if>
+                <th scope="col"><f:translate key="{ll}stats.total" /></th>
+                <th scope="col"><f:translate key="{ll}stats.rate" /></th>
+            </tr>
+        </thead>
+        <tbody>
+            <tr>
+                <td data-mc-stat="accept">{stats.accept}</td>
+                <td data-mc-stat="reject">{stats.reject}</td>
+                <td data-mc-stat="save">{stats.save}</td>
+                <td data-mc-stat="api">{stats.api}</td>
+                <f:if condition="{showImplied}"><td data-mc-stat="implied">{stats.implied}</td></f:if>
+                <td data-mc-stat="total"><strong>{statsTotal}</strong></td>
+                <td data-mc-stat="rate"><f:if condition="{statsTotal}"><f:then>{cards.rate} %</f:then><f:else>–</f:else></f:if></td>
+            </tr>
+        </tbody>
+    </table>
+</section>
+
+<f:if condition="{isAdmin}">
+<section aria-labelledby="mc-renew-h" class="mb-4" id="mc-renew">
+    <h2 id="mc-renew-h"><f:translate key="{ll}renew.title" /></h2>
+    <p><f:translate key="{ll}renew.intro" arguments="{0: site.id, 1: site.version}" /></p>
+    <f:if condition="{renew.done}"><div role="status" class="alert {f:if(condition: renew.ok, then: 'alert-success', else: 'alert-warning')}" id="mc-renew-done" data-mc-renew="{renew.done}"><f:translate key="{ll}renew.done.{renew.done}" arguments="{0: renew.version}" /></div></f:if>
+    <form method="post" action="{moduleUrl}" id="mc-renew-form" class="d-flex flex-wrap align-items-center gap-3">
+        <input type="hidden" name="formToken" value="{renew.token}">
+        <input type="hidden" name="renew_action" value="1">
+        <input type="hidden" name="scan_site" value="{site.id}">
+        <div class="form-check checkbox mb-0">
+            <input type="checkbox" class="form-check-input" id="mc-renew-confirm" name="renew_confirm" value="1" required>
+            <label class="form-check-label" for="mc-renew-confirm"><f:translate key="{ll}renew.confirm" arguments="{0: site.id}" /></label>
+        </div>
+        <button type="submit" class="btn btn-default" id="mc-renew-button"><f:translate key="{ll}renew.button" /></button>
+    </form>
+</section>
+</f:if>
+</div>
+</f:if>
+
+<f:if condition="{tab} == 'log'">
+<div id="mc-tab-log">
+<section aria-labelledby="mc-filter-h" class="mb-3">
+    <h2 id="mc-filter-h" class="visually-hidden sr-only"><f:translate key="{ll}filter.title" /></h2>
+    <div class="d-flex flex-wrap align-items-end gap-2">
+        <form method="get" action="{moduleUrl}" class="d-flex flex-wrap align-items-end gap-2 form-inline" id="mc-filter">
+            <f:for each="{hiddenFields}" as="h"><input type="hidden" name="{h.name}" value="{h.value}"></f:for>
+            <input type="hidden" name="tab" value="log">
+            <div>
+                <label for="mc-period" class="form-label"><f:translate key="{ll}filter.period" /></label>
+                <select id="mc-period" name="period" class="form-select form-control w-auto">
+                    <f:for each="{periods}" as="o"><option value="{o.value}"{f:if(condition: o.selected, then: ' selected')}>{o.label}</option></f:for>
+                </select>
+            </div>
+            <div>
+                <label for="mc-action" class="form-label"><f:translate key="{ll}filter.action" /></label>
+                <select id="mc-action" name="decision" class="form-select form-control w-auto">
+                    <f:for each="{actions}" as="o"><option value="{o.value}"{f:if(condition: o.selected, then: ' selected')}>{o.label}</option></f:for>
+                </select>
+            </div>
+            <f:if condition="{sites -> f:count()} > 1">
+                <div>
+                    <label for="mc-site" class="form-label"><f:translate key="{ll}filter.site" /></label>
+                    <select id="mc-site" name="site" class="form-select form-control w-auto">
+                        <option value=""><f:translate key="{ll}filter.allSites" /></option>
+                        <f:for each="{sites}" as="o"><option value="{o.value}"{f:if(condition: o.selected, then: ' selected')}>{o.value}</option></f:for>
+                    </select>
+                </div>
+            </f:if>
+            <div>
+                <label for="mc-id" class="form-label"><f:translate key="{ll}filter.id" /></label>
+                <input id="mc-id" type="search" name="id" value="{filter.id}" class="form-control" size="18" maxlength="32" pattern="[0-9a-fA-F]*" aria-describedby="mc-id-help" autocomplete="off" placeholder="{f:translate(key: '{ll}filter.idHelp')}">
+                <span id="mc-id-help" class="visually-hidden sr-only"><f:translate key="{ll}filter.idHelp" /></span>
+            </div>
+            <button type="submit" class="btn btn-default"><f:translate key="{ll}filter.submit" /></button>
+        </form>
+        <form method="post" action="{moduleUrl}" class="d-flex flex-wrap align-items-end gap-2" id="mc-export">
+            <input type="hidden" name="export" value="1">
+            <input type="hidden" name="formToken" value="{formToken}">
+            <input type="hidden" name="period" value="{filter.period}">
+            <input type="hidden" name="decision" value="{filter.action}">
+            <input type="hidden" name="id" value="{filter.id}">
+            <input type="hidden" name="site" value="{filter.site}">
+            <button type="submit" class="btn btn-default"><f:translate key="{ll}export.button" /></button>
+            <a class="btn btn-default" href="{verifyUrl}" id="mc-verify"><f:translate key="{ll}chain.button" /></a>
+        </form>
+    </div>
+</section>
+
+<f:if condition="{chain}">
+    <div role="status" id="mc-chain" class="alert mt-2 {f:if(condition: chain.ok, then: 'alert-success', else: 'alert-danger')}" data-mc-chain="{f:if(condition: chain.ok, then: 'ok', else: 'broken')}">
+        <f:if condition="{chain.ok}">
+            <f:then><f:translate key="{ll}chain.ok" arguments="{0: chain.checked}" /></f:then>
+            <f:else><f:translate key="{ll}chain.broken" arguments="{0: chain.breakUid}" /></f:else>
+        </f:if>
+        <f:if condition="{chain.shortened}"> <f:translate key="{ll}chain.shortened" arguments="{0: chain.firstDateText}" /></f:if>
+        <f:if condition="{chain.legacy}"> <f:translate key="{ll}chain.legacy" arguments="{0: chain.legacy}" /></f:if>
+    </div>
+</f:if>
+
+<section aria-labelledby="mc-list-h" class="mt-3">
+    <h2 id="mc-list-h"><f:translate key="{ll}list.title" /> <span class="badge badge-info bg-info" data-mc-total="{total}">{total}</span></h2>
+    <f:if condition="{rows}">
+        <f:then>
+            <div class="table-fit">
+                <table class="table table-striped table-hover" id="mc-table">
+                    <caption><f:translate key="{ll}list.caption" arguments="{0: page, 1: pages}" /></caption>
+                    <thead>
+                        <tr>
+                            <th scope="col"><f:translate key="{ll}col.date" /></th>
+                            <th scope="col"><f:translate key="{ll}col.id" /></th>
+                            <th scope="col"><f:translate key="{ll}col.action" /></th>
+                            <th scope="col"><f:translate key="{ll}col.preferences" /></th>
+                            <th scope="col"><f:translate key="{ll}col.statistics" /></th>
+                            <th scope="col"><f:translate key="{ll}col.marketing" /></th>
+                            <th scope="col"><f:translate key="{ll}col.version" /></th>
+                            <th scope="col"><f:translate key="{ll}col.language" /></th>
+                            <th scope="col"><f:translate key="{ll}col.page" /></th>
+                            <th scope="col"><f:translate key="{ll}col.site" /></th>
+                        </tr>
+                    </thead>
+                    <tbody>
+                        <f:for each="{rows}" as="r">
+                            <tr>
+                                <td><time>{r.date}</time></td>
+                                <td><span class="font-monospace text-monospace">{r.consent_id}</span></td>
+                                <td><f:translate key="{ll}action.{r.action}" /></td>
+                                <td><f:translate key="{ll}yesno.{r.preferences}" /></td>
+                                <td><f:translate key="{ll}yesno.{r.statistics}" /></td>
+                                <td><f:translate key="{ll}yesno.{r.marketing}" /></td>
+                                <td>{r.config_version}</td>
+                                <td>{r.language}</td>
+                                <td>{r.page}</td>
+                                <td>{r.site}</td>
+                            </tr>
+                        </f:for>
+                    </tbody>
+                </table>
+            </div>
+            <nav aria-label="{f:translate(key: '{ll}list.pagination')}">
+                <f:if condition="{prevUrl}"><a class="btn btn-default" href="{prevUrl}" rel="prev"><f:translate key="{ll}list.prev" /></a></f:if>
+                <f:if condition="{nextUrl}"><a class="btn btn-default" href="{nextUrl}" rel="next"><f:translate key="{ll}list.next" /></a></f:if>
+            </nav>
+        </f:then>
+        <f:else>
+            <p id="mc-empty"><f:translate key="{ll}list.empty" /></p>
+        </f:else>
+    </f:if>
+</section>
+
+</div>
+</f:if>
+
+<f:if condition="{tab} == 'services'">
+<div id="mc-tab-services">
+<section aria-labelledby="mc-uc-h" class="mb-4" id="mc-unclassified">
+    <h2 id="mc-uc-h"><f:translate key="{ll}uc.title" /> <span class="badge badge-warning bg-warning text-dark" data-mc-uc-new="{ucNew}">{ucNew}</span></h2>
+    <p><f:translate key="{ll}uc.intro" /></p>
+    <f:if condition="{ucDone}"><div role="status" class="alert alert-success" id="mc-uc-done"><f:translate key="{ll}uc.done.{ucDone}" /></div></f:if>
+    <f:if condition="{ucRows}">
+        <f:then>
+            <div class="table-fit">
+                <table class="table table-striped table-hover" id="mc-uc-table">
+                    <caption class="visually-hidden sr-only"><f:translate key="{ll}uc.title" /></caption>
+                    <thead>
+                        <tr>
+                            <th scope="col"><f:translate key="{ll}uc.col.name" /></th>
+                            <th scope="col"><f:translate key="{ll}uc.col.type" /></th>
+                            <th scope="col"><f:translate key="{ll}uc.col.first" /></th>
+                            <th scope="col"><f:translate key="{ll}uc.col.last" /></th>
+                            <th scope="col"><f:translate key="{ll}uc.col.hits" /></th>
+                            <th scope="col"><f:translate key="{ll}col.site" /></th>
+                            <th scope="col"><f:translate key="{ll}uc.col.status" /></th>
+                            <th scope="col"><f:translate key="{ll}uc.col.action" /></th>
+                        </tr>
+                    </thead>
+                    <tbody>
+                        <f:for each="{ucRows}" as="r">
+                            <tr data-mc-uc-row="{r.name}" data-mc-uc-status="{r.status}">
+                                <td><span class="font-monospace text-monospace">{r.name}</span></td>
+                                <td><f:translate key="{ll}uc.type.{r.type}" /></td>
+                                <td><time>{r.firstText}</time></td>
+                                <td><time>{r.lastText}</time></td>
+                                <td>{r.hits}</td>
+                                <td>{r.site}</td>
+                                <td><f:translate key="{ll}uc.status.{r.status}" /><f:if condition="{r.serviceName}">: {r.serviceName}</f:if></td>
+                                <td>
+                                    <form method="post" action="{moduleUrl}" class="d-flex flex-wrap gap-2 align-items-center">
+                                        <input type="hidden" name="formToken" value="{ucToken}">
+                                        <input type="hidden" name="uc_uid" value="{r.uid}">
+                                        <input type="hidden" name="scan_site" value="{site.id}">
+                                        <f:if condition="{r.status} == 0">
+                                            <f:then>
+                                                <label class="visually-hidden sr-only" for="mc-uc-svc-{r.uid}"><f:translate key="{ll}uc.service" arguments="{0: r.name}" /></label>
+                                                <select id="mc-uc-svc-{r.uid}" name="uc_service" class="form-select form-control form-select-sm w-auto">
+                                                    <f:for each="{r.choices}" as="c"><option value="{c.key}">{c.name}</option></f:for>
+                                                </select>
+                                                <button type="submit" name="uc_action" value="assign" class="btn btn-default btn-sm"><f:translate key="{ll}uc.assign" /></button>
+                                                <button type="submit" name="uc_action" value="ignore" class="btn btn-default btn-sm"><f:translate key="{ll}uc.ignore" /></button>
+                                            </f:then>
+                                            <f:else>
+                                                <button type="submit" name="uc_action" value="reset" class="btn btn-default btn-sm"><f:translate key="{ll}uc.reset" /></button>
+                                            </f:else>
+                                        </f:if>
+                                        <button type="submit" name="uc_action" value="delete" class="btn btn-default btn-sm"><f:translate key="{ll}uc.delete" /></button>
+                                    </form>
+                                </td>
+                            </tr>
+                        </f:for>
+                    </tbody>
+                </table>
+            </div>
+        </f:then>
+        <f:else>
+            <p id="mc-uc-empty"><f:translate key="{ll}uc.empty" /></p>
+        </f:else>
+    </f:if>
+</section>
+
+<f:if condition="{serviceWarnings}">
+    <div class="alert alert-warning mb-4" id="mc-svc-warnings" role="status">
+        <p><strong><f:translate key="{ll}warn.title" /></strong></p>
+        <ul class="mb-0">
+            <f:for each="{serviceWarnings}" as="w">
+                <li data-mc-warning="{w.entry}"><f:translate key="{ll}warn.{w.kind}" arguments="{0: w.site, 1: w.entry, 2: w.fallback}" /></li>
+            </f:for>
+        </ul>
+    </div>
+</f:if>
+
+<section aria-labelledby="mc-svc-h" id="mc-services">
+    <h2 id="mc-svc-h"><f:translate key="{ll}svc.title" /></h2>
+    <p><f:translate key="{ll}svc.intro" arguments="{0: site.id}" /></p>
+    <f:if condition="{site.source} == 'unknown'">
+        <f:then><div class="alert alert-warning" id="mc-svc-source" data-mc-source="unknown" role="status"><f:translate key="{ll}svc.source.unknown" /></div></f:then>
+        <f:else><p class="text-muted" id="mc-svc-source" data-mc-source="{site.source}"><f:translate key="{ll}svc.source.{site.source}" /></p></f:else>
+    </f:if>
+    <f:for each="{services}" as="c">
+        <section aria-labelledby="mc-svc-{c.id}-h" class="mb-4" data-mc-svc-cat="{c.id}">
+            <h3 id="mc-svc-{c.id}-h">{c.label} <span class="badge badge-info bg-info text-dark" data-mc-svc-count="{c.count}">{c.count}</span></h3>
+            <f:if condition="{c.enabled}">
+                <f:then>
+                    <f:if condition="{c.services}">
+                        <f:then>
+                            <div class="table-fit" tabindex="0" role="region" aria-labelledby="mc-svc-{c.id}-h">
+                                <table class="table table-striped table-hover">
+                                    <caption class="visually-hidden sr-only">{c.label}</caption>
+                                    <thead>
+                                        <tr>
+                                            <th scope="col"><f:translate key="{ll}scan.col.service" /></th>
+                                            <th scope="col"><f:translate key="{ll}svc.col.provider" /></th>
+                                            <th scope="col"><f:translate key="{ll}svc.col.cookies" /></th>
+                                            <th scope="col"><f:translate key="{ll}svc.col.origin" /></th>
+                                        </tr>
+                                    </thead>
+                                    <tbody>
+                                        <f:for each="{c.services}" as="s">
+                                            <tr data-mc-svc="{s.name}" data-mc-origin="{s.origin}">
+                                                <th scope="row">{s.name}</th>
+                                                <td>{f:if(condition: s.provider, then: s.provider, else: '–')}</td>
+                                                <td>
+                                                    <f:if condition="{s.cookies}">
+                                                        <f:then>
+                                                            <ul class="list-unstyled mb-0">
+                                                                <f:for each="{s.cookies}" as="k"><li><span class="font-monospace text-monospace">{k.name}</span> – {k.type}<f:if condition="{k.duration}">, {k.duration}</f:if></li></f:for>
+                                                            </ul>
+                                                        </f:then>
+                                                        <f:else>–</f:else>
+                                                    </f:if>
+                                                </td>
+                                                <td><f:translate key="{ll}svc.origin.{s.origin}" /></td>
+                                            </tr>
+                                        </f:for>
+                                    </tbody>
+                                </table>
+                            </div>
+                        </f:then>
+                        <f:else><p><f:translate key="{ll}svc.none" /></p></f:else>
+                    </f:if>
+                </f:then>
+                <f:else><p><f:translate key="{ll}svc.disabled" /></p></f:else>
+            </f:if>
+        </section>
+    </f:for>
+</section>
+</div>
+</f:if>
+
+<f:if condition="{scan}">
+<div id="mc-tab-scan">
+<section aria-labelledby="mc-scan-h" id="mc-scan">
+    <h2 id="mc-scan-h"><f:translate key="{ll}scan.title" /></h2>
+    <p><f:translate key="{ll}scan.intro" /></p>
+    <f:if condition="{scan.doneMsg}"><div role="status" class="alert alert-info" id="mc-scan-done"><f:translate key="{ll}scan.done.{scan.doneMsg}" /></div></f:if>
+    <form method="post" action="{moduleUrl}" class="row g-3 align-items-end mb-3" id="mc-scan-start">
+        <input type="hidden" name="formToken" value="{scan.token}">
+        <input type="hidden" name="scan_action" value="start">
+        <input type="hidden" name="tab" value="scan">
+        <f:if condition="{scan.multi}">
+            <f:then>
+                <div class="col-auto">
+                    <label for="mc-scan-site" class="form-label"><f:translate key="{ll}filter.site" /></label>
+                    <select id="mc-scan-site" name="scan_site" class="form-select form-control">
+                        <f:for each="{scan.sites}" as="o"><option value="{o.value}"{f:if(condition: o.selected, then: ' selected')}>{o.value}</option></f:for>
+                    </select>
+                </div>
+            </f:then>
+            <f:else><input type="hidden" name="scan_site" value="{scan.site}"></f:else>
+        </f:if>
+        <div class="col-auto">
+            <button type="submit" class="btn btn-default"><f:translate key="{ll}{f:if(condition: scan.done, then: 'scan.again', else: 'scan.start')}" /></button>
+        </div>
+    </form>
+    <f:if condition="{scan.running}">
+        <div id="mc-scan-progress" data-status="running">
+            <meta http-equiv="refresh" content="1;url={scan.stepUrl}">
+            <label for="mc-scan-bar"><f:translate key="{ll}scan.running" /></label>
+            <progress id="mc-scan-bar" max="{scan.total}" value="{scan.pos}"></progress>
+            <span role="status"><f:translate key="{ll}scan.progress" arguments="{0: scan.pos, 1: scan.total}" /></span>
+            <a href="{scan.stepUrl}" class="btn btn-default btn-sm"><f:translate key="{ll}scan.continue" /></a>
+        </div>
+    </f:if>
+    <f:if condition="{scan.done}">
+        <f:if condition="{scan.error}">
+            <f:then><div class="alert alert-warning"><f:translate key="{ll}scan.error.{scan.error}" /></div></f:then>
+            <f:else>
+                <p id="mc-scan-meta"><f:translate key="{ll}scan.meta" arguments="{0: scan.finished, 1: scan.scanned, 2: scan.failed}" /></p>
+                <f:if condition="{scan.auth}"><div class="alert alert-warning" id="mc-scan-auth" role="status"><f:translate key="{ll}scan.auth" /></div></f:if>
+                <f:if condition="{scan.scanned} == 0"><div class="alert alert-warning"><f:translate key="{ll}scan.none" /></div></f:if>
+            </f:else>
+        </f:if>
+        <h3 id="mc-scan-found-h"><f:translate key="{ll}scan.found" /> <span class="badge badge-info bg-info text-dark">{scan.suggestions -> f:count()}</span></h3>
+        <f:if condition="{scan.suggestions}">
+            <f:then>
+                <p><f:translate key="{ll}scan.found.intro.{scan.source}" /></p>
+                <form method="post" action="{moduleUrl}">
+                    <input type="hidden" name="formToken" value="{scan.token}">
+                    <input type="hidden" name="scan_action" value="apply">
+                    <input type="hidden" name="scan_site" value="{scan.site}">
+                    <div class="table-fit">
+                        <table class="table table-striped table-hover" id="mc-scan-table">
+                            <caption class="visually-hidden sr-only"><f:translate key="{ll}scan.found" /></caption>
+                            <thead>
+                                <tr>
+                                    <th scope="col"><f:translate key="{ll}scan.col.take" /></th>
+                                    <th scope="col"><f:translate key="{ll}scan.col.service" /></th>
+                                    <th scope="col"><f:translate key="{ll}scan.col.category" /></th>
+                                    <th scope="col"><f:translate key="{ll}scan.col.found" /></th>
+                                    <th scope="col"><f:translate key="{ll}scan.col.evidence" /></th>
+                                </tr>
+                            </thead>
+                            <tbody>
+                                <f:for each="{scan.suggestions}" as="s">
+                                    <tr data-mc-scan="{s.key}">
+                                        <td>
+                                            <f:if condition="{s.active}">
+                                                <f:then><strong class="mc-scan-configured">✓ <f:translate key="{ll}scan.configured" /></strong></f:then>
+                                                <f:else><input type="checkbox" class="form-check-input" id="{s.id}" name="scan_keys[]" value="{s.key}" checked></f:else>
+                                            </f:if>
+                                        </td>
+                                        <td>
+                                            <f:if condition="{s.active}">
+                                                <f:then><strong>{s.name}</strong></f:then>
+                                                <f:else><label for="{s.id}"><strong>{s.name}</strong></label></f:else>
+                                            </f:if>
+                                        </td>
+                                        <td>
+                                            <f:if condition="{s.active}">
+                                                <f:then>{s.catLabel}</f:then>
+                                                <f:else>
+                                                    <label class="visually-hidden sr-only" for="{s.id}-cat"><f:translate key="{ll}scan.catFor" arguments="{0: s.name}" /></label>
+                                                    <select id="{s.id}-cat" name="scan_cat[{s.key}]" class="form-select form-control form-select-sm w-auto">
+                                                        <f:for each="{s.catOptions}" as="o"><option value="{o.value}"{f:if(condition: o.selected, then: ' selected')}>{o.label}</option></f:for>
+                                                    </select>
+                                                </f:else>
+                                            </f:if>
+                                        </td>
+                                        <td><f:translate key="{ll}scan.pages" arguments="{0: s.count}" /><br><a href="{s.firstPage}" target="_blank" rel="noopener">{s.path}</a></td>
+                                        <td><span class="font-monospace text-monospace">{s.evidence}</span></td>
+                                    </tr>
+                                </f:for>
+                            </tbody>
+                        </table>
+                    </div>
+                    <f:if condition="{scan.hasNew}"><button type="submit" class="btn btn-default" id="mc-scan-apply"><f:translate key="{ll}scan.apply" /></button></f:if>
+                </form>
+            </f:then>
+            <f:else><p><f:translate key="{ll}scan.found.none" /></p></f:else>
+        </f:if>
+        <h3 id="mc-scan-hosts-h" class="mt-3"><f:translate key="{ll}scan.hosts" /> <span class="badge badge-warning bg-warning text-dark">{scan.hosts -> f:count()}</span></h3>
+        <f:if condition="{scan.hosts}">
+            <f:then>
+                <p><f:translate key="{ll}scan.hosts.intro" /></p>
+                <div class="table-fit">
+                    <table class="table table-striped table-hover" id="mc-scan-hosts-table">
+                        <caption class="visually-hidden sr-only"><f:translate key="{ll}scan.hosts" /></caption>
+                        <thead>
+                            <tr>
+                                <th scope="col"><f:translate key="{ll}scan.col.host" /></th>
+                                <th scope="col"><f:translate key="{ll}scan.col.probably" /></th>
+                                <th scope="col"><f:translate key="{ll}scan.col.found" /></th>
+                            </tr>
+                        </thead>
+                        <tbody>
+                            <f:for each="{scan.hosts}" as="h">
+                                <tr>
+                                    <td><span class="font-monospace text-monospace">{h.host}</span></td>
+                                    <td>{f:if(condition: h.label, then: h.label, else: '–')}</td>
+                                    <td><f:translate key="{ll}scan.pages" arguments="{0: h.count}" /><br><a href="{h.page}" target="_blank" rel="noopener">{h.path}</a></td>
+                                </tr>
+                            </f:for>
+                        </tbody>
+                    </table>
+                </div>
+            </f:then>
+            <f:else><p><f:translate key="{ll}scan.hosts.none" /></p></f:else>
+        </f:if>
+        <form method="post" action="{moduleUrl}" class="mt-2" id="mc-scan-csv">
+            <input type="hidden" name="formToken" value="{scan.token}">
+            <input type="hidden" name="scan_action" value="csv">
+            <input type="hidden" name="scan_site" value="{scan.site}">
+            <button type="submit" class="btn btn-default"><f:translate key="{ll}scan.csv" /></button>
+        </form>
+    </f:if>
+</section>
+
+<section aria-labelledby="mc-schedule-h" class="mt-4" id="mc-schedule">
+    <h2 id="mc-schedule-h"><f:translate key="{ll}schedule.title" /></h2>
+    <p><f:translate key="{ll}schedule.intro" /></p>
+    <ol>
+        <li><f:translate key="{ll}schedule.step1" /></li>
+        <li><f:translate key="{ll}schedule.step2" arguments="{0: schedule.site}" /></li>
+        <li><f:translate key="{ll}schedule.step3" /></li>
+    </ol>
+    <p class="mb-1"><f:translate key="{ll}schedule.cli" /></p>
+    <pre class="font-monospace" id="mc-schedule-cmd">{schedule.command}</pre>
+    <f:if condition="{schedule.sender}">
+        <f:then><p id="mc-schedule-sender"><f:translate key="{ll}schedule.sender" arguments="{0: schedule.sender}" /></p></f:then>
+        <f:else><div class="alert alert-warning" id="mc-schedule-sender"><f:translate key="{ll}schedule.noSender" /></div></f:else>
+    </f:if>
+</section>
+</div>
+</f:if>
+
+<f:if condition="{import}">
+<div id="mc-tab-import">
+<section aria-labelledby="mc-import-h" id="mc-import">
+    <h2 id="mc-import-h"><f:translate key="{ll}import.title" /></h2>
+    <p><f:translate key="{ll}import.intro" /></p>
+    <f:if condition="{import.doneMsg}"><div role="status" class="alert alert-info" id="mc-import-done"><f:translate key="{ll}import.done.{import.doneMsg}" arguments="{0: import.nCatalog, 1: import.nCustom}" /></div></f:if>
+    <form method="post" action="{moduleUrl}" class="row g-3 align-items-end mb-3" id="mc-import-start">
+        <input type="hidden" name="formToken" value="{import.token}">
+        <input type="hidden" name="import_action" value="preview">
+        <input type="hidden" name="scan_site" value="{import.site}">
+        <div class="col-auto">
+            <label for="mc-import-source" class="form-label"><f:translate key="{ll}import.source" /></label>
+            <select id="mc-import-source" name="import_source" class="form-select form-control">
+                <option value="cookiebot"><f:translate key="{ll}import.source.cookiebot" /></option>
+                <option value="sg"><f:translate key="{ll}import.source.sg" /></option>
+            </select>
+        </div>
+        <div class="col-auto">
+            <label for="mc-import-cbid" class="form-label"><f:translate key="{ll}import.cbid" /></label>
+            <input type="text" id="mc-import-cbid" name="import_cbid" class="form-control" pattern="[0-9a-fA-F-]{36}" autocomplete="off" aria-describedby="mc-import-cbid-help">
+        </div>
+        <div class="col-auto">
+            <label for="mc-import-referer" class="form-label"><f:translate key="{ll}import.referer" /></label>
+            <input type="text" id="mc-import-referer" name="import_referer" class="form-control" autocomplete="off" aria-describedby="mc-import-cbid-help">
+        </div>
+        <div class="col-auto">
+            <button type="submit" class="btn btn-default"><f:translate key="{ll}import.preview" /></button>
+        </div>
+        <p class="form-text col-12" id="mc-import-cbid-help"><f:translate key="{ll}import.cbid.help" /></p>
+    </form>
+    <f:if condition="{import.rows}">
+        <form method="post" action="{moduleUrl}" id="mc-import-apply">
+            <input type="hidden" name="formToken" value="{import.token}">
+            <input type="hidden" name="import_action" value="apply">
+            <input type="hidden" name="scan_site" value="{import.site}">
+            <div class="table-fit">
+                <table class="table table-striped table-hover" id="mc-import-table">
+                    <caption class="visually-hidden sr-only"><f:translate key="{ll}import.found" /></caption>
+                    <thead>
+                        <tr>
+                            <th scope="col"><f:translate key="{ll}scan.col.take" /></th>
+                            <th scope="col"><f:translate key="{ll}scan.col.service" /></th>
+                            <th scope="col"><f:translate key="{ll}import.col.target" /></th>
+                            <th scope="col"><f:translate key="{ll}scan.col.category" /></th>
+                            <th scope="col"><f:translate key="{ll}import.col.cookies" /></th>
+                        </tr>
+                    </thead>
+                    <tbody>
+                        <f:for each="{import.rows}" as="r">
+                            <tr data-mc-import="{r.key}">
+                                <td><input type="checkbox" class="form-check-input" id="{r.id}" name="import_pick[]" value="{r.i}" checked></td>
+                                <td><label for="{r.id}">{r.name}</label></td>
+                                <td><f:if condition="{r.key}"><f:then><f:translate key="{ll}import.target.catalog" arguments="{0: r.target}" /></f:then><f:else><f:translate key="{ll}import.target.own" /></f:else></f:if></td>
+                                <td>{r.catLabel}</td>
+                                <td>{r.cookies}</td>
+                            </tr>
+                        </f:for>
+                    </tbody>
+                </table>
+            </div>
+            <f:if condition="{import.title}">
+                <div class="form-check"><input type="checkbox" class="form-check-input" id="mc-import-texts" name="import_texts" value="1"><label class="form-check-label" for="mc-import-texts"><f:translate key="{ll}import.texts" arguments="{0: import.title}" /></label></div>
+            </f:if>
+            <f:if condition="{import.color}">
+                <div class="form-check"><input type="checkbox" class="form-check-input" id="mc-import-color" name="import_color" value="1"><label class="form-check-label" for="mc-import-color"><f:translate key="{ll}import.color" arguments="{0: import.color}" /></label></div>
+            </f:if>
+            <p class="mt-2"><button type="submit" class="btn btn-default"><f:translate key="{ll}import.apply" /></button></p>
+        </form>
+    </f:if>
+</section>
+</div>
+</f:if>
+<footer class="mt-5 pt-3 border-top d-flex flex-wrap align-items-center gap-2 small text-body-secondary text-muted" id="mc-brand-footer">
+    <img src="{f:uri.resource(path: 'Images/mignuti-media.png', extensionName: 'MignutiConsent')}" width="29" height="24" alt="" class="bg-white rounded p-1">
+    <span>Mignuti Consent<f:if condition="{brand.version}"> {brand.version}</f:if> · <f:translate key="{ll}brand.footer.by" /> <a href="{brand.home}" target="_blank" rel="noopener">Mignuti Media</a> · <a href="{brand.contact}" target="_blank" rel="noopener"><f:translate key="{ll}brand.footer.help" /></a></span>
+</footer>
+</html>

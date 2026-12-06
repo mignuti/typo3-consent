@@ -1,0 +1,644 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<xliff xmlns="urn:oasis:names:tc:xliff:document:1.2" version="1.2">
+  <file source-language="en" datatype="plaintext" original="EXT:mignuti_consent/Resources/Private/Language/locallang.xlf" product-name="mignuti_consent">
+    <header/>
+    <body>
+      <trans-unit id="module.title">
+        <source>Mignuti Consent – consent log</source>
+      </trans-unit>
+      <trans-unit id="module.intro">
+        <source>Every decision in the consent banner is stored here: time, random consent ID, banner version, choice, action, language and page path. No IP addresses, no user agents.</source>
+      </trans-unit>
+      <trans-unit id="setup.missing.title">
+        <source>The tables of the extension have not been created yet.</source>
+      </trans-unit>
+      <trans-unit id="setup.missing.text">
+        <source>The banner works, but consents are not logged until then. Run once: System → Scheduler → new task "Execute console commands" → mignuti-consent:setup (no system-maintainer rights needed), or Admin Tools → Maintenance → "Analyze Database Structure", or on the command line: vendor/bin/typo3 mignuti-consent:setup.</source>
+      </trans-unit>
+      <trans-unit id="stats.title">
+        <source>Last 30 days</source>
+      </trans-unit>
+      <trans-unit id="stats.total">
+        <source>Total</source>
+      </trans-unit>
+      <trans-unit id="filter.title">
+        <source>Filter</source>
+      </trans-unit>
+      <trans-unit id="filter.period">
+        <source>Period</source>
+      </trans-unit>
+      <trans-unit id="filter.action">
+        <source>Action</source>
+      </trans-unit>
+      <trans-unit id="filter.site">
+        <source>Site</source>
+      </trans-unit>
+      <trans-unit id="filter.allSites">
+        <source>All sites</source>
+      </trans-unit>
+      <trans-unit id="filter.id">
+        <source>Consent ID</source>
+      </trans-unit>
+      <trans-unit id="filter.idHelp">
+        <source>Full ID or its beginning (hexadecimal). Visitors find their ID in the privacy settings dialog.</source>
+      </trans-unit>
+      <trans-unit id="filter.submit">
+        <source>Apply filter</source>
+      </trans-unit>
+      <trans-unit id="export.button">
+        <source>Export CSV (current filter)</source>
+      </trans-unit>
+      <trans-unit id="chain.button">
+        <source>Verify hash chain</source>
+      </trans-unit>
+      <trans-unit id="chain.ok">
+        <source>Hash chain intact: %1$s entries checked, no entry was changed, inserted or removed in between.</source>
+      </trans-unit>
+      <trans-unit id="chain.broken">
+        <source>Hash chain broken at entry %1$s: this entry or its predecessor was changed, inserted or deleted outside the extension.</source>
+      </trans-unit>
+      <trans-unit id="chain.shortened">
+        <source>The chain starts on %1$s; older entries were deleted (retention period).</source>
+      </trans-unit>
+      <trans-unit id="chain.legacy">
+        <source>%1$s older entries without hash (written before version 0.99.0) were not checked.</source>
+      </trans-unit>
+      <trans-unit id="list.title">
+        <source>Entries</source>
+      </trans-unit>
+      <trans-unit id="list.caption">
+        <source>Consent log, newest first, page %1$s of %2$s</source>
+      </trans-unit>
+      <trans-unit id="list.pagination">
+        <source>Pages</source>
+      </trans-unit>
+      <trans-unit id="list.prev">
+        <source>Newer entries</source>
+      </trans-unit>
+      <trans-unit id="list.next">
+        <source>Older entries</source>
+      </trans-unit>
+      <trans-unit id="list.empty">
+        <source>No entries for this filter.</source>
+      </trans-unit>
+      <trans-unit id="col.date">
+        <source>Time (server time)</source>
+      </trans-unit>
+      <trans-unit id="col.id">
+        <source>Consent ID</source>
+      </trans-unit>
+      <trans-unit id="col.action">
+        <source>Action</source>
+      </trans-unit>
+      <trans-unit id="col.preferences">
+        <source>Preferences</source>
+      </trans-unit>
+      <trans-unit id="col.statistics">
+        <source>Statistics</source>
+      </trans-unit>
+      <trans-unit id="col.marketing">
+        <source>Marketing</source>
+      </trans-unit>
+      <trans-unit id="col.version">
+        <source>Banner version</source>
+      </trans-unit>
+      <trans-unit id="col.language">
+        <source>Language</source>
+      </trans-unit>
+      <trans-unit id="col.page">
+        <source>Page</source>
+      </trans-unit>
+      <trans-unit id="col.site">
+        <source>Site</source>
+      </trans-unit>
+      <trans-unit id="action.">
+        <source>All actions</source>
+      </trans-unit>
+      <trans-unit id="action.accept">
+        <source>Accepted all</source>
+      </trans-unit>
+      <trans-unit id="action.reject">
+        <source>Rejected</source>
+      </trans-unit>
+      <trans-unit id="action.save">
+        <source>Saved selection</source>
+      </trans-unit>
+      <trans-unit id="action.api">
+        <source>Via API</source>
+      </trans-unit>
+      <trans-unit id="action.implied">
+        <source>Implied (scrolling / next page, no click)</source>
+      </trans-unit>
+      <trans-unit id="yesno.0">
+        <source>no</source>
+      </trans-unit>
+      <trans-unit id="yesno.1">
+        <source>yes</source>
+      </trans-unit>
+      <trans-unit id="period.30">
+        <source>Last 30 days</source>
+      </trans-unit>
+      <trans-unit id="period.7">
+        <source>Last 7 days</source>
+      </trans-unit>
+      <trans-unit id="period.90">
+        <source>Last 90 days</source>
+      </trans-unit>
+      <trans-unit id="period.365">
+        <source>Last 12 months</source>
+      </trans-unit>
+      <trans-unit id="period.all">
+        <source>All</source>
+      </trans-unit>
+      <trans-unit id="uc.title">
+        <source>Unclassified cookies and storage items</source>
+      </trans-unit>
+      <trans-unit id="uc.intro">
+        <source>Names that visitors' browsers found on the site after a decision but that no service in the dialog declares. Only the name, its type, the dates and a counter are stored, no values and no IP address. Assign a name to a service (it then appears in the tab "Details") or ignore it. Changes clear the page cache.</source>
+      </trans-unit>
+      <trans-unit id="uc.col.name">
+        <source>Name</source>
+      </trans-unit>
+      <trans-unit id="uc.col.type">
+        <source>Type</source>
+      </trans-unit>
+      <trans-unit id="uc.col.first">
+        <source>First reported</source>
+      </trans-unit>
+      <trans-unit id="uc.col.last">
+        <source>Last reported</source>
+      </trans-unit>
+      <trans-unit id="uc.col.hits">
+        <source>Reports</source>
+      </trans-unit>
+      <trans-unit id="uc.col.status">
+        <source>Status</source>
+      </trans-unit>
+      <trans-unit id="uc.col.action">
+        <source>Action</source>
+      </trans-unit>
+      <trans-unit id="uc.type.c">
+        <source>Cookie</source>
+      </trans-unit>
+      <trans-unit id="uc.type.l">
+        <source>Local Storage</source>
+      </trans-unit>
+      <trans-unit id="uc.type.s">
+        <source>Session Storage</source>
+      </trans-unit>
+      <trans-unit id="uc.status.0">
+        <source>New</source>
+      </trans-unit>
+      <trans-unit id="uc.status.1">
+        <source>Assigned</source>
+      </trans-unit>
+      <trans-unit id="uc.status.2">
+        <source>Ignored</source>
+      </trans-unit>
+      <trans-unit id="uc.service">
+        <source>Service for %s</source>
+      </trans-unit>
+      <trans-unit id="uc.assign">
+        <source>Assign</source>
+      </trans-unit>
+      <trans-unit id="uc.ignore">
+        <source>Ignore</source>
+      </trans-unit>
+      <trans-unit id="uc.reset">
+        <source>Reset</source>
+      </trans-unit>
+      <trans-unit id="uc.delete">
+        <source>Delete</source>
+      </trans-unit>
+      <trans-unit id="uc.empty">
+        <source>No unclassified names reported.</source>
+      </trans-unit>
+      <trans-unit id="uc.done.assign">
+        <source>Assigned. The name now appears in the dialog.</source>
+      </trans-unit>
+      <trans-unit id="uc.done.ignore">
+        <source>Ignored. The name is no longer reported.</source>
+      </trans-unit>
+      <trans-unit id="uc.done.reset">
+        <source>Reset to "new".</source>
+      </trans-unit>
+      <trans-unit id="uc.done.delete">
+        <source>Deleted.</source>
+      </trans-unit>
+      <trans-unit id="warn.title">
+        <source>Check the setting "services" (dialog tab "Details")</source>
+      </trans-unit>
+      <trans-unit id="warn.key">
+        <source>Site %1$s: unknown service "%2$s" – ignored.</source>
+      </trans-unit>
+      <trans-unit id="warn.category">
+        <source>Site %1$s: invalid category in "%2$s" – the catalog value "%3$s" is used. Allowed: necessary, preferences, statistics, marketing.</source>
+      </trans-unit>
+      <trans-unit id="scan.title">
+        <source>Site scan</source>
+      </trans-unit>
+      <trans-unit id="scan.intro">
+        <source>Fetches up to 40 pages of the site from the server (start page of every language and the newest standard pages), finds third-party resources and tracking snippets and suggests the matching services of the catalog. Only the own host is fetched; nothing is sent to Mignuti or to third parties. Also available as console command mignuti-consent:scan (schedulable).</source>
+      </trans-unit>
+      <trans-unit id="scan.start">
+        <source>Start scan</source>
+      </trans-unit>
+      <trans-unit id="scan.again">
+        <source>Scan again</source>
+      </trans-unit>
+      <trans-unit id="scan.running">
+        <source>Scan in progress</source>
+      </trans-unit>
+      <trans-unit id="scan.progress">
+        <source>%1$s of %2$s pages scanned</source>
+      </trans-unit>
+      <trans-unit id="scan.continue">
+        <source>Continue</source>
+      </trans-unit>
+      <trans-unit id="scan.meta">
+        <source>Last scan: %1$s · %2$s pages scanned, %3$s not reachable.</source>
+      </trans-unit>
+      <trans-unit id="scan.none">
+        <source>No page could be fetched. The server must be able to reach its own site base URL (loopback, DNS, firewall). Alternatively add the services by hand in the setting "services".</source>
+      </trans-unit>
+      <trans-unit id="scan.error.base">
+        <source>The site base has no host name. The scan needs an absolute base URL (e.g. https://www.example.org/).</source>
+      </trans-unit>
+      <trans-unit id="scan.found">
+        <source>Services found</source>
+      </trans-unit>
+      <trans-unit id="scan.found.none">
+        <source>No service of the catalog found.</source>
+      </trans-unit>
+      <trans-unit id="scan.found.intro.site">
+        <source>Select the services and check the category. "Take over" adds them to the setting "services" in the site settings (config/sites/…/settings.yaml).</source>
+      </trans-unit>
+      <trans-unit id="scan.found.intro.constants">
+        <source>Select the services and check the category. "Take over" adds them to the constant plugin.tx_mignuticonsent.services of the root TypoScript template.</source>
+      </trans-unit>
+      <trans-unit id="scan.found.intro.none">
+        <source>No TypoScript root template and no site settings found: enter the services by hand in the setting "services".</source>
+      </trans-unit>
+      <trans-unit id="scan.col.take">
+        <source>Take over</source>
+      </trans-unit>
+      <trans-unit id="scan.col.service">
+        <source>Service</source>
+      </trans-unit>
+      <trans-unit id="scan.col.category">
+        <source>Category</source>
+      </trans-unit>
+      <trans-unit id="scan.col.found">
+        <source>Found on</source>
+      </trans-unit>
+      <trans-unit id="scan.col.evidence">
+        <source>Evidence</source>
+      </trans-unit>
+      <trans-unit id="scan.col.host">
+        <source>Host</source>
+      </trans-unit>
+      <trans-unit id="scan.col.probably">
+        <source>Probably</source>
+      </trans-unit>
+      <trans-unit id="scan.configured">
+        <source>Configured</source>
+      </trans-unit>
+      <trans-unit id="scan.catFor">
+        <source>Category for %s</source>
+      </trans-unit>
+      <trans-unit id="scan.pages">
+        <source>%s page(s)</source>
+      </trans-unit>
+      <trans-unit id="scan.apply">
+        <source>Take over selected services</source>
+      </trans-unit>
+      <trans-unit id="scan.done.site">
+        <source>Services taken over into the site settings. The page cache was cleared.</source>
+      </trans-unit>
+      <trans-unit id="scan.done.constants">
+        <source>Services taken over into the constants of the root template. The page cache was cleared.</source>
+      </trans-unit>
+      <trans-unit id="scan.done.none">
+        <source>Nothing taken over (no service selected or no place to store the setting).</source>
+      </trans-unit>
+      <trans-unit id="scan.hosts">
+        <source>Other third-party hosts</source>
+      </trans-unit>
+      <trans-unit id="scan.hosts.intro">
+        <source>The pages load resources from these hosts, which no catalog service covers. Check each one: host it locally, block it or add it as an own service (setting "customServices").</source>
+      </trans-unit>
+      <trans-unit id="scan.hosts.none">
+        <source>No other third-party resources found.</source>
+      </trans-unit>
+      <trans-unit id="scan.csv">
+        <source>Download result as CSV</source>
+      </trans-unit>
+      <trans-unit id="scan.cat.necessary">
+        <source>Necessary</source>
+      </trans-unit>
+      <trans-unit id="scan.cat.preferences">
+        <source>Preferences</source>
+      </trans-unit>
+      <trans-unit id="scan.cat.statistics">
+        <source>Statistics</source>
+      </trans-unit>
+      <trans-unit id="scan.cat.marketing">
+        <source>Marketing</source>
+      </trans-unit>
+      <trans-unit id="ce.table">
+        <source>Cookie table (Mignuti Consent)</source>
+      </trans-unit>
+      <trans-unit id="ce.table.description">
+        <source>Services, cookies and storage items in use per category, with legal basis and privacy links – for the privacy policy. Updates itself with the setting "services".</source>
+      </trans-unit>
+      <trans-unit id="ce.tabletext">
+        <source>Cookie table with text (Mignuti Consent)</source>
+      </trans-unit>
+      <trans-unit id="ce.tabletext.description">
+        <source>Like the cookie table, plus a paragraph per service as a draft for the privacy policy (check and complete it).</source>
+      </trans-unit>
+      <trans-unit id="import.title">
+        <source>Import from another consent tool</source>
+      </trans-unit>
+      <trans-unit id="import.intro">
+        <source>Takes over the services with their cookies from Cookiebot (the public configuration of your domain group, read on the server) or from sg_cookie_optin (its tables of this site). Known services become catalog entries, all others own services. The other tool is not changed. You see a preview first.</source>
+      </trans-unit>
+      <trans-unit id="import.source">
+        <source>Source</source>
+      </trans-unit>
+      <trans-unit id="import.source.cookiebot">
+        <source>Cookiebot</source>
+      </trans-unit>
+      <trans-unit id="import.source.sg">
+        <source>sg_cookie_optin</source>
+      </trans-unit>
+      <trans-unit id="import.cbid">
+        <source>Cookiebot domain group ID</source>
+      </trans-unit>
+      <trans-unit id="import.referer">
+        <source>Domain in Cookiebot (optional)</source>
+      </trans-unit>
+      <trans-unit id="import.cbid.help">
+        <source>Only for Cookiebot: the ID from data-cbid of the Cookiebot script (36 characters). Cookiebot answers only for a domain of the group; without an entry the domain of this site is used.</source>
+      </trans-unit>
+      <trans-unit id="import.preview">
+        <source>Show preview</source>
+      </trans-unit>
+      <trans-unit id="import.found">
+        <source>Services found</source>
+      </trans-unit>
+      <trans-unit id="import.col.target">
+        <source>Becomes</source>
+      </trans-unit>
+      <trans-unit id="import.col.cookies">
+        <source>Cookies</source>
+      </trans-unit>
+      <trans-unit id="import.target.catalog">
+        <source>Catalog: %s</source>
+      </trans-unit>
+      <trans-unit id="import.target.own">
+        <source>Own service</source>
+      </trans-unit>
+      <trans-unit id="import.texts">
+        <source>Take over banner title and text ("%s")</source>
+      </trans-unit>
+      <trans-unit id="import.color">
+        <source>Take over the accent colour %s (text colours are corrected to WCAG AA contrast)</source>
+      </trans-unit>
+      <trans-unit id="import.apply">
+        <source>Import selected</source>
+      </trans-unit>
+      <trans-unit id="import.done.preview">
+        <source>Preview ready – check the list below and import.</source>
+      </trans-unit>
+      <trans-unit id="import.done.empty">
+        <source>No services found in the source.</source>
+      </trans-unit>
+      <trans-unit id="import.done.error">
+        <source>The source could not be read (check the ID and the domain).</source>
+      </trans-unit>
+      <trans-unit id="import.done.applied">
+        <source>Imported: %1$s catalog services and %2$s own services. Check the settings, then remove the other consent tool.</source>
+      </trans-unit>
+      <trans-unit id="tabs.label">
+        <source>Areas of the module</source>
+      </trans-unit>
+      <trans-unit id="tab.overview">
+        <source>Overview</source>
+      </trans-unit>
+      <trans-unit id="tab.log">
+        <source>Consent proofs</source>
+      </trans-unit>
+      <trans-unit id="tab.services">
+        <source>Services &amp; cookies</source>
+      </trans-unit>
+      <trans-unit id="tab.scan">
+        <source>Site scan</source>
+      </trans-unit>
+      <trans-unit id="tab.import">
+        <source>Import</source>
+      </trans-unit>
+      <trans-unit id="site.select">
+        <source>Site</source>
+      </trans-unit>
+      <trans-unit id="site.show">
+        <source>Show</source>
+      </trans-unit>
+      <trans-unit id="cards.label">
+        <source>Status</source>
+      </trans-unit>
+      <trans-unit id="card.banner">
+        <source>Banner</source>
+      </trans-unit>
+      <trans-unit id="card.banner.on">
+        <source>Active, banner version %1$s</source>
+      </trans-unit>
+      <trans-unit id="card.banner.off">
+        <source>Switched off (setting "enable")</source>
+      </trans-unit>
+      <trans-unit id="card.banner.view">
+        <source>View banner</source>
+      </trans-unit>
+      <trans-unit id="newWindow">
+        <source>opens in a new window</source>
+      </trans-unit>
+      <trans-unit id="settings.link">
+        <source>Change settings</source>
+      </trans-unit>
+      <trans-unit id="settings.hint.site">
+        <source>Settings: Site Management → Settings, site "%1$s"</source>
+      </trans-unit>
+      <trans-unit id="settings.hint.yaml">
+        <source>Settings: file config/sites/%1$s/settings.yaml</source>
+      </trans-unit>
+      <trans-unit id="settings.hint.constants">
+        <source>Settings: Web → Template → Constant Editor on the root page, category "Mignuti Consent"</source>
+      </trans-unit>
+      <trans-unit id="settings.hint.none">
+        <source>No settings found for this site: add the site set "Mignuti Consent" or the static template.</source>
+      </trans-unit>
+      <trans-unit id="card.rate">
+        <source>Consent rate (30 days)</source>
+      </trans-unit>
+      <trans-unit id="card.rate.of">
+        <source>%1$s of %2$s decisions "Accept all"</source>
+      </trans-unit>
+      <trans-unit id="card.rate.none">
+        <source>No decisions in the last 30 days.</source>
+      </trans-unit>
+      <trans-unit id="card.services">
+        <source>Services</source>
+      </trans-unit>
+      <trans-unit id="card.services.count">
+        <source>%1$s catalog services, %2$s own services</source>
+      </trans-unit>
+      <trans-unit id="card.services.unknown">
+        <source>%1$s unknown cookies to check</source>
+      </trans-unit>
+      <trans-unit id="card.services.noUnknown">
+        <source>No unknown cookies.</source>
+      </trans-unit>
+      <trans-unit id="card.scan">
+        <source>Last site scan</source>
+      </trans-unit>
+      <trans-unit id="card.scan.never">
+        <source>Not scanned yet</source>
+      </trans-unit>
+      <trans-unit id="card.scan.running">
+        <source>Scan running</source>
+      </trans-unit>
+      <trans-unit id="card.scan.done">
+        <source>Done</source>
+      </trans-unit>
+      <trans-unit id="card.scan.new">
+        <source>%1$s new services found</source>
+      </trans-unit>
+      <trans-unit id="chart.title">
+        <source>Decisions per day, last 30 days</source>
+      </trans-unit>
+      <trans-unit id="chart.empty">
+        <source>No decisions in this period.</source>
+      </trans-unit>
+      <trans-unit id="chart.table">
+        <source>Decisions per day (data of the chart)</source>
+      </trans-unit>
+      <trans-unit id="stats.rate">
+        <source>Consent rate</source>
+      </trans-unit>
+      <trans-unit id="renew.title">
+        <source>Ask all visitors again</source>
+      </trans-unit>
+      <trans-unit id="renew.intro">
+        <source>Raises the banner version of site "%1$s" (now %2$s) by one. Every visitor then sees the banner again and decides anew – for example after adding new services. Earlier consents stay in the log.</source>
+      </trans-unit>
+      <trans-unit id="renew.confirm">
+        <source>Yes, ask all visitors of site "%1$s" again</source>
+      </trans-unit>
+      <trans-unit id="renew.button">
+        <source>Ask everyone again</source>
+      </trans-unit>
+      <trans-unit id="renew.done.ok">
+        <source>Done: banner version is now %1$s. The page cache was flushed.</source>
+      </trans-unit>
+      <trans-unit id="renew.done.error">
+        <source>The banner version could not be saved (no site settings and no root template found).</source>
+      </trans-unit>
+      <trans-unit id="renew.done.confirm">
+        <source>Nothing changed: please tick the confirmation first.</source>
+      </trans-unit>
+      <trans-unit id="svc.title">
+        <source>Services in the banner</source>
+      </trans-unit>
+      <trans-unit id="svc.intro">
+        <source>Services that the consent dialog and the cookie table of site "%1$s" list, per category.</source>
+      </trans-unit>
+      <trans-unit id="svc.col.provider">
+        <source>Provider</source>
+      </trans-unit>
+      <trans-unit id="svc.col.cookies">
+        <source>Cookies and storage (name – type, duration)</source>
+      </trans-unit>
+      <trans-unit id="svc.col.origin">
+        <source>Source</source>
+      </trans-unit>
+      <trans-unit id="svc.origin.catalog">
+        <source>Catalog</source>
+      </trans-unit>
+      <trans-unit id="svc.origin.custom">
+        <source>Own service</source>
+      </trans-unit>
+      <trans-unit id="svc.none">
+        <source>No services in this category.</source>
+      </trans-unit>
+      <trans-unit id="svc.disabled">
+        <source>This category is switched off in the settings and not offered.</source>
+      </trans-unit>
+      <trans-unit id="schedule.title">
+        <source>Scan regularly with a mail report</source>
+      </trans-unit>
+      <trans-unit id="schedule.intro">
+        <source>The scheduler runs the site scan, for example monthly, and mails a short report: services found that are not configured yet, unknown third-party hosts, number of pages scanned.</source>
+      </trans-unit>
+      <trans-unit id="schedule.step1">
+        <source>System → Scheduler → add task, class "Execute console commands", frequency e.g. monthly (cron 0 6 1 * *).</source>
+      </trans-unit>
+      <trans-unit id="schedule.step2">
+        <source>Command "mignuti-consent:scan", save once, then enter the argument site = %1$s.</source>
+      </trans-unit>
+      <trans-unit id="schedule.step3">
+        <source>Tick the option "mail" and enter the addresses (several separated by commas). Save.</source>
+      </trans-unit>
+      <trans-unit id="schedule.cli">
+        <source>The same on the command line (e.g. as a cron job):</source>
+      </trans-unit>
+      <trans-unit id="schedule.sender">
+        <source>Sender of the report: %1$s</source>
+      </trans-unit>
+      <trans-unit id="schedule.noSender">
+        <source>No sender address configured: set Admin Tools → Settings → Configure Installation-Wide Options → MAIL → defaultMailFromAddress, otherwise the report cannot be sent (the command then ends with an error).</source>
+      </trans-unit>
+      <trans-unit id="filter.action.all">
+        <source>All actions</source>
+      </trans-unit>
+      <trans-unit id="filter.action.accept">
+        <source>Accepted all</source>
+      </trans-unit>
+      <trans-unit id="filter.action.reject">
+        <source>Rejected</source>
+      </trans-unit>
+      <trans-unit id="filter.action.save">
+        <source>Saved selection</source>
+      </trans-unit>
+      <trans-unit id="filter.action.api">
+        <source>Via API</source>
+      </trans-unit>
+      <trans-unit id="filter.action.implied">
+        <source>Implied</source>
+      </trans-unit>
+      <trans-unit id="card.scan.auth">
+        <source>Pages answered 401/403 (login, e.g. Basic Auth) – see tab "Site scan".</source>
+      </trans-unit>
+      <trans-unit id="scan.auth">
+        <source>Some pages asked for a login (HTTP 401/403, e.g. Basic Auth on a staging system), so they could not be checked. The scan fetches the pages from the server like a visitor without credentials. Run it on the live system, or allow the server's own IP address in the protection. The services in tab "Services &amp; cookies" come from the settings and are not affected.</source>
+      </trans-unit>
+      <trans-unit id="svc.source.site">
+        <source>Source: site settings of the site.</source>
+      </trans-unit>
+      <trans-unit id="svc.source.typoscript">
+        <source>Source: effective TypoScript constants of the root page (template record, static templates, files included with @import, conditions for the current application context).</source>
+      </trans-unit>
+      <trans-unit id="svc.source.unknown">
+        <source>The TypoScript constants of the root page could not be evaluated – the list may be incomplete. The banner on the website shows the authoritative list.</source>
+      </trans-unit>
+      <trans-unit id="renew.done.shadowed">
+        <source>The banner version %1$s was written into the constants of the root template, but another constant set later (e.g. in a site package file or a condition) overrides it. Change configVersion there.</source>
+      </trans-unit>
+      <trans-unit id="brand.footer.by">
+        <source>a product of</source>
+      </trans-unit>
+      <trans-unit id="brand.footer.help">
+        <source>Help &amp; contact</source>
+      </trans-unit>
+    </body>
+  </file>
+</xliff>

@@ -1,0 +1,664 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<xliff xmlns="urn:oasis:names:tc:xliff:document:1.2" version="1.2">
+  <file source-language="en" target-language="de" datatype="plaintext" original="EXT:mignuti_consent/Configuration/Sets/MignutiConsent/labels.xlf" product-name="mignuti_consent">
+    <header/>
+    <body>
+      <trans-unit id="label">
+        <source>Mignuti Consent (cookie banner)</source>
+        <target>Mignuti Consent (Cookie-Banner)</target>
+      </trans-unit>
+      <trans-unit id="categories.mignutiConsent">
+        <source>Mignuti Consent</source>
+        <target>Mignuti Consent</target>
+      </trans-unit>
+      <trans-unit id="categories.mignutiConsent.general">
+        <source>General</source>
+        <target>Allgemein</target>
+      </trans-unit>
+      <trans-unit id="categories.mignutiConsent.integration">
+        <source>Google Consent Mode and Cookiebot</source>
+        <target>Google Consent Mode und Cookiebot</target>
+      </trans-unit>
+      <trans-unit id="categories.mignutiConsent.services">
+        <source>Services and cookies (tab "Details")</source>
+        <target>Dienste und Cookies (Reiter „Details“)</target>
+      </trans-unit>
+      <trans-unit id="categories.mignutiConsent.log">
+        <source>Consent log</source>
+        <target>Einwilligungsnachweis</target>
+      </trans-unit>
+      <trans-unit id="categories.mignutiConsent.design">
+        <source>Design</source>
+        <target>Gestaltung</target>
+      </trans-unit>
+      <trans-unit id="categories.mignutiConsent.textsDe">
+        <source>Texts German (empty = default)</source>
+        <target>Texte Deutsch (leer = Standard)</target>
+      </trans-unit>
+      <trans-unit id="categories.mignutiConsent.textsEn">
+        <source>Texts English and other languages (empty = default)</source>
+        <target>Texte Englisch und weitere Sprachen (leer = Standard)</target>
+      </trans-unit>
+      <trans-unit id="settings.plugin.tx_mignuticonsent.enable">
+        <source>Show the consent banner</source>
+        <target>Consent-Banner anzeigen</target>
+      </trans-unit>
+      <trans-unit id="settings.description.plugin.tx_mignuticonsent.enable">
+        <source>Switch off to remove banner, dialog and scripts from all pages.</source>
+        <target>Aus = Banner, Dialog und Skripte werden auf keiner Seite ausgegeben.</target>
+      </trans-unit>
+      <trans-unit id="settings.plugin.tx_mignuticonsent.configVersion">
+        <source>Banner version</source>
+        <target>Banner-Version</target>
+      </trans-unit>
+      <trans-unit id="settings.description.plugin.tx_mignuticonsent.configVersion">
+        <source>Raise (e.g. 2) after adding new services or changing texts: every visitor is asked again. Letters, digits, - and _ only.</source>
+        <target>Erhöhen (z. B. 2), wenn neue Dienste dazukommen oder sich Texte wesentlich ändern: Alle Besucher werden erneut gefragt. Nur Buchstaben, Ziffern, - und _.</target>
+      </trans-unit>
+      <trans-unit id="settings.plugin.tx_mignuticonsent.lifetimeDays">
+        <source>Keep the choice for (days)</source>
+        <target>Auswahl speichern für (Tage)</target>
+      </trans-unit>
+      <trans-unit id="settings.description.plugin.tx_mignuticonsent.lifetimeDays">
+        <source>Lifetime of the consent cookie; afterwards the banner appears again. 1–730.</source>
+        <target>Laufzeit des Einwilligungs-Cookies, danach erscheint der Banner erneut. 1–730.</target>
+      </trans-unit>
+      <trans-unit id="settings.plugin.tx_mignuticonsent.privacyPage">
+        <source>Privacy policy page</source>
+        <target>Seite Datenschutzerklärung</target>
+      </trans-unit>
+      <trans-unit id="settings.description.plugin.tx_mignuticonsent.privacyPage">
+        <source>Linked in banner and dialog. 0 = no link.</source>
+        <target>Wird in Banner und Dialog verlinkt. 0 = kein Link.</target>
+      </trans-unit>
+      <trans-unit id="settings.plugin.tx_mignuticonsent.imprintPage">
+        <source>Imprint page</source>
+        <target>Seite Impressum</target>
+      </trans-unit>
+      <trans-unit id="settings.description.plugin.tx_mignuticonsent.imprintPage">
+        <source>Linked in banner and dialog. 0 = no link.</source>
+        <target>Wird in Banner und Dialog verlinkt. 0 = kein Link.</target>
+      </trans-unit>
+      <trans-unit id="settings.plugin.tx_mignuticonsent.enablePreferences">
+        <source>Category "Preferences"</source>
+        <target>Kategorie „Komfort“</target>
+      </trans-unit>
+      <trans-unit id="settings.description.plugin.tx_mignuticonsent.enablePreferences">
+        <source>Off = category is not offered and always denied.</source>
+        <target>Aus = Kategorie wird nicht angeboten und gilt immer als abgelehnt.</target>
+      </trans-unit>
+      <trans-unit id="settings.plugin.tx_mignuticonsent.enableStatistics">
+        <source>Category "Statistics"</source>
+        <target>Kategorie „Statistik“</target>
+      </trans-unit>
+      <trans-unit id="settings.description.plugin.tx_mignuticonsent.enableStatistics">
+        <source>Off = category is not offered and always denied.</source>
+        <target>Aus = Kategorie wird nicht angeboten und gilt immer als abgelehnt.</target>
+      </trans-unit>
+      <trans-unit id="settings.plugin.tx_mignuticonsent.enableMarketing">
+        <source>Category "Marketing"</source>
+        <target>Kategorie „Marketing“</target>
+      </trans-unit>
+      <trans-unit id="settings.description.plugin.tx_mignuticonsent.enableMarketing">
+        <source>Off = category is not offered and always denied.</source>
+        <target>Aus = Kategorie wird nicht angeboten und gilt immer als abgelehnt.</target>
+      </trans-unit>
+      <trans-unit id="settings.plugin.tx_mignuticonsent.floatingButton">
+        <source>Floating privacy button</source>
+        <target>Schwebender Datenschutz-Knopf</target>
+      </trans-unit>
+      <trans-unit id="settings.description.plugin.tx_mignuticonsent.floatingButton">
+        <source>Small button at the bottom left after a decision, opens the settings (withdrawal at any time). Alternatively link any element with data-mignuti-consent-open or href="#consent-settings".</source>
+        <target>Kleiner Knopf unten links nach einer Entscheidung, öffnet die Einstellungen (Widerruf jederzeit). Alternativ jedes Element mit data-mignuti-consent-open oder href="#consent-settings" verlinken.</target>
+      </trans-unit>
+      <trans-unit id="settings.plugin.tx_mignuticonsent.consentMode">
+        <source>Google Consent Mode v2</source>
+        <target>Google Consent Mode v2</target>
+      </trans-unit>
+      <trans-unit id="settings.description.plugin.tx_mignuticonsent.consentMode">
+        <source>Writes gtag consent "default" (all denied) as the first script in &lt;head&gt; and an "update" on every choice: statistics = analytics_storage, marketing = ad_storage/ad_user_data/ad_personalization, preferences = functionality/personalization_storage.</source>
+        <target>Schreibt gtag consent „default“ (alles abgelehnt) als erstes Skript in den &lt;head&gt; und bei jeder Auswahl ein „update“: Statistik = analytics_storage, Marketing = ad_storage/ad_user_data/ad_personalization, Komfort = functionality/personalization_storage.</target>
+      </trans-unit>
+      <trans-unit id="settings.plugin.tx_mignuticonsent.uetConsentMode">
+        <source>Microsoft UET Consent Mode</source>
+        <target>Microsoft UET Consent Mode</target>
+      </trans-unit>
+      <trans-unit id="settings.description.plugin.tx_mignuticonsent.uetConsentMode">
+        <source>For Microsoft Advertising (UET): writes uetq consent "default" (ad_storage denied) as an inline script in &lt;head&gt; and an "update" with the marketing choice.</source>
+        <target>Für Microsoft Advertising (UET): schreibt uetq consent „default“ (ad_storage denied) als Inline-Skript in den &lt;head&gt; und bei jeder Auswahl ein „update“ mit der Marketing-Entscheidung.</target>
+      </trans-unit>
+      <trans-unit id="settings.plugin.tx_mignuticonsent.cookiebotCompat">
+        <source>Cookiebot compatibility</source>
+        <target>Cookiebot-Kompatibilität</target>
+      </trans-unit>
+      <trans-unit id="settings.description.plugin.tx_mignuticonsent.cookiebotCompat">
+        <source>Understands Cookiebot markup (script type="text/plain" data-cookieconsent, iframe data-cookieblock-src, .cookieconsent-optin-*/-optout-*) and provides window.Cookiebot with its events, so templates written for Cookiebot keep working.</source>
+        <target>Versteht Cookiebot-Markup (script type="text/plain" data-cookieconsent, iframe data-cookieblock-src, .cookieconsent-optin-*/-optout-*) und stellt window.Cookiebot samt Events bereit – für Cookiebot geschriebene Templates funktionieren weiter.</target>
+      </trans-unit>
+      <trans-unit id="settings.plugin.tx_mignuticonsent.removeCookiebot">
+        <source>Remove the Cookiebot loader</source>
+        <target>Cookiebot-Loader entfernen</target>
+      </trans-unit>
+      <trans-unit id="settings.description.plugin.tx_mignuticonsent.removeCookiebot">
+        <source>With the compatibility mode: removes &lt;script id="Cookiebot" src="…consent.cookiebot.com/uc.js"&gt;, preconnect/preload links to cookiebot.com and replaces the cookie declaration (cd.js) with a "change settings" button.</source>
+        <target>Mit Kompatibilitätsmodus: entfernt &lt;script id="Cookiebot" src="…consent.cookiebot.com/uc.js"&gt;, Preconnect/Preload-Links zu cookiebot.com und ersetzt die Cookie-Erklärung (cd.js) durch einen Knopf „Einstellungen ändern“.</target>
+      </trans-unit>
+      <trans-unit id="settings.plugin.tx_mignuticonsent.originalLink">
+        <source>Link to the original below blocked embeds</source>
+        <target>Link zum Original unter blockierten Einbettungen</target>
+      </trans-unit>
+      <trans-unit id="settings.description.plugin.tx_mignuticonsent.originalLink">
+        <source>Below blocked iframes from YouTube, Vimeo and Google Maps (data-mignuti-src / data-cookieblock-src) a plain link to the original is added (e.g. "Open on YouTube"). It works without JavaScript, gives search engines a real target and contacts the provider only when clicked; it disappears once the category is allowed.</source>
+        <target>Unter blockierten iframes von YouTube, Vimeo und Google Maps (data-mignuti-src / data-cookieblock-src) erscheint ein normaler Link zum Original (z. B. „Auf YouTube öffnen“). Er funktioniert ohne JavaScript, gibt Suchmaschinen ein echtes Ziel und kontaktiert den Anbieter erst beim Klick; nach der Freigabe der Kategorie verschwindet er.</target>
+      </trans-unit>
+      <trans-unit id="settings.plugin.tx_mignuticonsent.log">
+        <source>Consent log</source>
+        <target>Einwilligungsnachweis</target>
+      </trans-unit>
+      <trans-unit id="settings.description.plugin.tx_mignuticonsent.log">
+        <source>Stores each choice (time, banner version, categories, random consent ID, page path; no IP address, no user agent) in the table tx_mignuticonsent_log.</source>
+        <target>Speichert jede Auswahl (Zeit, Banner-Version, Kategorien, zufällige Einwilligungs-ID, Seitenpfad; keine IP-Adresse, kein User-Agent) in der Tabelle tx_mignuticonsent_log.</target>
+      </trans-unit>
+      <trans-unit id="settings.plugin.tx_mignuticonsent.services">
+        <source>Services in use (catalog keys)</source>
+        <target>Eingesetzte Dienste (Katalog-Schlüssel)</target>
+      </trans-unit>
+      <trans-unit id="settings.description.plugin.tx_mignuticonsent.services">
+        <source>Shown in the "Details" tab of the dialog, comma separated: gtm, ga4, gads, gmaps, youtube, vimeo, metapixel, linkedin, hubspot, matomo, clarity, msads, hotjar, chatbot. Append :category to override the catalog category, e.g. gtm:marketing or chatbot:necessary (necessary, preferences, statistics, marketing). The consent tool itself is always listed.</source>
+        <target>Werden im Reiter „Details“ des Dialogs gezeigt, durch Komma getrennt: gtm, ga4, gads, gmaps, youtube, vimeo, metapixel, linkedin, hubspot, matomo, clarity, msads, hotjar, chatbot. Mit :kategorie lässt sich die Kategorie aus dem Katalog übersteuern, z. B. gtm:marketing oder chatbot:necessary (necessary, preferences, statistics, marketing). Das Consent-Tool selbst steht immer in der Liste.</target>
+      </trans-unit>
+      <trans-unit id="settings.plugin.tx_mignuticonsent.customServices">
+        <source>Own services (JSON or YAML)</source>
+        <target>Eigene Dienste (JSON oder YAML)</target>
+      </trans-unit>
+      <trans-unit id="settings.description.plugin.tx_mignuticonsent.customServices">
+        <source>Services that are not in the catalog, e.g. [{"name":"Calendly","provider":"Calendly LLC, USA","category":"marketing","purpose":"Appointment booking","privacy":"https://calendly.com/privacy","country":"USA","cookies":[{"name":"__cf_bm","type":"cookie","duration":"30 minutes","purpose":"Bot protection"}]}]. Category: necessary, preferences, statistics or marketing. As a constant: one line of JSON.</source>
+        <target>Dienste, die nicht im Katalog stehen, z. B. [{"name":"Calendly","provider":"Calendly LLC, USA","category":"marketing","purpose":"Terminbuchung","privacy":"https://calendly.com/privacy","country":"USA","cookies":[{"name":"__cf_bm","type":"cookie","duration":"30 Minuten","purpose":"Bot-Schutz"}]}]. Kategorie: necessary, preferences, statistics oder marketing. Als Konstante: JSON in einer Zeile.</target>
+      </trans-unit>
+      <trans-unit id="settings.plugin.tx_mignuticonsent.unclassified">
+        <source>Report unclassified cookies</source>
+        <target>Nicht zugeordnete Cookies melden</target>
+      </trans-unit>
+      <trans-unit id="settings.description.plugin.tx_mignuticonsent.unclassified">
+        <source>After a decision the browser compares the NAMES of cookies and localStorage/sessionStorage keys (never their values) with the services above and reports unknown names at most once a day. They appear in System → Mignuti Consent, where you assign or ignore them.</source>
+        <target>Nach einer Entscheidung vergleicht der Browser die NAMEN von Cookies und localStorage-/sessionStorage-Einträgen (nie deren Inhalt) mit den Diensten oben und meldet unbekannte Namen höchstens einmal am Tag. Sie erscheinen unter System → Mignuti Consent und können dort zugeordnet oder ignoriert werden.</target>
+      </trans-unit>
+      <trans-unit id="settings.plugin.tx_mignuticonsent.logRetentionDays">
+        <source>Delete log entries after (days)</source>
+        <target>Nachweise löschen nach (Tagen)</target>
+      </trans-unit>
+      <trans-unit id="settings.description.plugin.tx_mignuticonsent.logRetentionDays">
+        <source>Older entries are removed automatically (on write and by the command mignuti-consent:cleanup). 0 = keep forever.</source>
+        <target>Ältere Einträge werden automatisch gelöscht (beim Schreiben und per Befehl mignuti-consent:cleanup). 0 = unbegrenzt.</target>
+      </trans-unit>
+      <trans-unit id="settings.plugin.tx_mignuticonsent.accentColor">
+        <source>Accent colour</source>
+        <target>Akzentfarbe</target>
+      </trans-unit>
+      <trans-unit id="settings.description.plugin.tx_mignuticonsent.accentColor">
+        <source>Buttons and links. Text colours are corrected automatically to WCAG AA contrast.</source>
+        <target>Knöpfe und Links. Textfarben werden automatisch auf WCAG-AA-Kontrast korrigiert.</target>
+      </trans-unit>
+      <trans-unit id="settings.plugin.tx_mignuticonsent.colorScheme">
+        <source>Colour scheme</source>
+        <target>Farbschema</target>
+      </trans-unit>
+      <trans-unit id="settings.plugin.tx_mignuticonsent.colorScheme.enum.light">
+        <source>Light</source>
+        <target>Hell</target>
+      </trans-unit>
+      <trans-unit id="settings.plugin.tx_mignuticonsent.colorScheme.enum.dark">
+        <source>Dark</source>
+        <target>Dunkel</target>
+      </trans-unit>
+      <trans-unit id="settings.plugin.tx_mignuticonsent.colorScheme.enum.auto">
+        <source>Follow the operating system</source>
+        <target>Wie Betriebssystem</target>
+      </trans-unit>
+      <trans-unit id="settings.plugin.tx_mignuticonsent.layout">
+        <source>Layout on large screens</source>
+        <target>Layout auf großen Bildschirmen</target>
+      </trans-unit>
+      <trans-unit id="settings.description.plugin.tx_mignuticonsent.layout">
+        <source>On phones the banner is always a slim bar at the bottom.</source>
+        <target>Auf Smartphones ist der Banner immer eine schmale Leiste unten.</target>
+      </trans-unit>
+      <trans-unit id="settings.plugin.tx_mignuticonsent.layout.enum.bar">
+        <source>Bar at the bottom</source>
+        <target>Leiste unten</target>
+      </trans-unit>
+      <trans-unit id="settings.plugin.tx_mignuticonsent.layout.enum.box">
+        <source>Box at the bottom left</source>
+        <target>Box unten links</target>
+      </trans-unit>
+      <trans-unit id="settings.plugin.tx_mignuticonsent.cornerRadius">
+        <source>Corners</source>
+        <target>Ecken</target>
+      </trans-unit>
+      <trans-unit id="settings.plugin.tx_mignuticonsent.cornerRadius.enum.sharp">
+        <source>Sharp</source>
+        <target>Eckig</target>
+      </trans-unit>
+      <trans-unit id="settings.plugin.tx_mignuticonsent.cornerRadius.enum.soft">
+        <source>Slightly rounded</source>
+        <target>Leicht gerundet</target>
+      </trans-unit>
+      <trans-unit id="settings.plugin.tx_mignuticonsent.cornerRadius.enum.round">
+        <source>Round</source>
+        <target>Rund</target>
+      </trans-unit>
+      <trans-unit id="settings.plugin.tx_mignuticonsent.secondaryStyle">
+        <source>Style of the "Settings" button</source>
+        <target>Stil des Knopfs „Einstellungen“</target>
+      </trans-unit>
+      <trans-unit id="settings.description.plugin.tx_mignuticonsent.secondaryStyle">
+        <source>Outline = border in the accent colour on the banner background instead of a filled button. Text and border keep WCAG AA contrast.</source>
+        <target>Umriss = Rahmen in der Akzentfarbe auf dem Banner-Hintergrund statt gefülltem Knopf. Text und Rahmen behalten WCAG-AA-Kontrast.</target>
+      </trans-unit>
+      <trans-unit id="settings.plugin.tx_mignuticonsent.secondaryStyle.enum.filled">
+        <source>Filled (like the other buttons)</source>
+        <target>Gefüllt (wie die anderen Knöpfe)</target>
+      </trans-unit>
+      <trans-unit id="settings.plugin.tx_mignuticonsent.secondaryStyle.enum.outline">
+        <source>Outline</source>
+        <target>Umriss</target>
+      </trans-unit>
+      <trans-unit id="settings.plugin.tx_mignuticonsent.rejectOnFirstLayer">
+        <source>Reject button in the banner</source>
+        <target>Knopf „Ablehnen“ im Banner</target>
+      </trans-unit>
+      <trans-unit id="settings.description.plugin.tx_mignuticonsent.rejectOnFirstLayer">
+        <source>Off = the banner shows only "Accept" and "Settings"; rejecting stays possible in the dialog ("Reject all"). WARNING: rejecting should be as easy as accepting (EDPB, German DSK, courts) – switch off only on the explicit instruction of the operator.</source>
+        <target>Aus = der Banner zeigt nur „Akzeptieren“ und „Einstellungen“, Ablehnen bleibt im Dialog möglich („Alle ablehnen“). WARNUNG: Ablehnen soll so einfach sein wie Zustimmen (EDSA, DSK, Gerichte) – nur auf ausdrückliche Weisung des Betreibers ausschalten.</target>
+      </trans-unit>
+      <trans-unit id="settings.plugin.tx_mignuticonsent.impliedConsent">
+        <source>Consent by scrolling or opening another page (implied)</source>
+        <target>Zustimmung durch Weitersurfen (stillschweigend)</target>
+      </trans-unit>
+      <trans-unit id="settings.description.plugin.tx_mignuticonsent.impliedConsent">
+        <source>WARNING: not valid consent under the EDPB Guidelines 05/2020 (scrolling is no consent), observe the Google EU user consent policy. Activate only on the explicit instruction of the operator. Scroll = all categories are accepted after scrolling about one screen height or when the visitor opens another page; Next page = only when another page is opened. Never on the privacy policy and imprint pages, never while the dialog is open. The log records these decisions as "implied".</source>
+        <target>WARNUNG: Nach EDSA-Leitlinien 05/2020 keine wirksame Einwilligung (Scrollen ist keine Einwilligung), Google-EU-Nutzereinwilligungsrichtlinie beachten. Nur auf ausdrückliche Weisung des Betreibers aktivieren. Scrollen = alle Kategorien gelten als akzeptiert, wenn der Besucher etwa eine Bildschirmhöhe scrollt oder eine weitere Seite aufruft, Weitere Seite = nur beim Aufruf einer weiteren Seite. Nie auf den Seiten Datenschutzerklärung und Impressum, nie bei offenem Dialog. Der Nachweis speichert diese Entscheidungen als „stillschweigend“.</target>
+      </trans-unit>
+      <trans-unit id="settings.plugin.tx_mignuticonsent.impliedConsent.enum.off">
+        <source>Off (consent only by click)</source>
+        <target>Aus (Zustimmung nur per Klick)</target>
+      </trans-unit>
+      <trans-unit id="settings.plugin.tx_mignuticonsent.impliedConsent.enum.scroll">
+        <source>Scrolling or next page (not valid consent under EDPB)</source>
+        <target>Scrollen oder weitere Seite (nach EDSA keine wirksame Einwilligung)</target>
+      </trans-unit>
+      <trans-unit id="settings.plugin.tx_mignuticonsent.impliedConsent.enum.navigate">
+        <source>Next page only (not valid consent under EDPB)</source>
+        <target>Nur weitere Seite (nach EDSA keine wirksame Einwilligung)</target>
+      </trans-unit>
+      <trans-unit id="settings.plugin.tx_mignuticonsent.text.de.bannerTitle">
+        <source>Banner heading (German)</source>
+        <target>Banner-Überschrift (Deutsch)</target>
+      </trans-unit>
+      <trans-unit id="settings.description.plugin.tx_mignuticonsent.text.de.bannerTitle">
+        <source>Default: Datenschutz-Einstellungen</source>
+        <target>Standard: Datenschutz-Einstellungen</target>
+      </trans-unit>
+      <trans-unit id="settings.plugin.tx_mignuticonsent.text.de.bannerText">
+        <source>Banner text (German)</source>
+        <target>Banner-Text (Deutsch)</target>
+      </trans-unit>
+      <trans-unit id="settings.description.plugin.tx_mignuticonsent.text.de.bannerText">
+        <source>Default: Wir nutzen notwendige Cookies. Komfort-, Statistik- und Marketingdienste laden wir nur mit Ihrer Einwilligung; dabei können Daten auch in Drittländer wie die USA gelangen. Sie können Ihre Auswahl jederzeit ändern.</source>
+        <target>Standard: Wir nutzen notwendige Cookies. Komfort-, Statistik- und Marketingdienste laden wir nur mit Ihrer Einwilligung; dabei können Daten auch in Drittländer wie die USA gelangen. Sie können Ihre Auswahl jederzeit ändern.</target>
+      </trans-unit>
+      <trans-unit id="settings.plugin.tx_mignuticonsent.text.de.accept">
+        <source>Banner button: accept (German)</source>
+        <target>Banner-Knopf: Akzeptieren (Deutsch)</target>
+      </trans-unit>
+      <trans-unit id="settings.description.plugin.tx_mignuticonsent.text.de.accept">
+        <source>Default: Akzeptieren</source>
+        <target>Standard: Akzeptieren</target>
+      </trans-unit>
+      <trans-unit id="settings.plugin.tx_mignuticonsent.text.de.reject">
+        <source>Banner button: reject (German)</source>
+        <target>Banner-Knopf: Ablehnen (Deutsch)</target>
+      </trans-unit>
+      <trans-unit id="settings.description.plugin.tx_mignuticonsent.text.de.reject">
+        <source>Default: Ablehnen</source>
+        <target>Standard: Ablehnen</target>
+      </trans-unit>
+      <trans-unit id="settings.plugin.tx_mignuticonsent.text.de.settings">
+        <source>Banner button: settings (German)</source>
+        <target>Banner-Knopf: Einstellungen (Deutsch)</target>
+      </trans-unit>
+      <trans-unit id="settings.description.plugin.tx_mignuticonsent.text.de.settings">
+        <source>Default: Einstellungen</source>
+        <target>Standard: Einstellungen</target>
+      </trans-unit>
+      <trans-unit id="settings.plugin.tx_mignuticonsent.text.de.dialogTitle">
+        <source>Dialog heading (German)</source>
+        <target>Dialog-Überschrift (Deutsch)</target>
+      </trans-unit>
+      <trans-unit id="settings.description.plugin.tx_mignuticonsent.text.de.dialogTitle">
+        <source>Default: Datenschutz-Einstellungen</source>
+        <target>Standard: Datenschutz-Einstellungen</target>
+      </trans-unit>
+      <trans-unit id="settings.plugin.tx_mignuticonsent.text.de.dialogText">
+        <source>Dialog text (German)</source>
+        <target>Dialog-Text (Deutsch)</target>
+      </trans-unit>
+      <trans-unit id="settings.description.plugin.tx_mignuticonsent.text.de.dialogText">
+        <source>Default: Wählen Sie, welche Dienste wir nutzen dürfen. Ihre Einwilligung können Sie hier jederzeit mit Wirkung für die Zukunft widerrufen.</source>
+        <target>Standard: Wählen Sie, welche Dienste wir nutzen dürfen. Ihre Einwilligung können Sie hier jederzeit mit Wirkung für die Zukunft widerrufen.</target>
+      </trans-unit>
+      <trans-unit id="settings.plugin.tx_mignuticonsent.text.de.save">
+        <source>Dialog button: save (German)</source>
+        <target>Dialog-Knopf: Speichern (Deutsch)</target>
+      </trans-unit>
+      <trans-unit id="settings.description.plugin.tx_mignuticonsent.text.de.save">
+        <source>Default: Auswahl speichern</source>
+        <target>Standard: Auswahl speichern</target>
+      </trans-unit>
+      <trans-unit id="settings.plugin.tx_mignuticonsent.text.de.acceptAll">
+        <source>Dialog button: accept all (German)</source>
+        <target>Dialog-Knopf: Alle akzeptieren (Deutsch)</target>
+      </trans-unit>
+      <trans-unit id="settings.description.plugin.tx_mignuticonsent.text.de.acceptAll">
+        <source>Default: Alle akzeptieren</source>
+        <target>Standard: Alle akzeptieren</target>
+      </trans-unit>
+      <trans-unit id="settings.plugin.tx_mignuticonsent.text.de.rejectAll">
+        <source>Dialog button: reject all (German)</source>
+        <target>Dialog-Knopf: Alle ablehnen (Deutsch)</target>
+      </trans-unit>
+      <trans-unit id="settings.description.plugin.tx_mignuticonsent.text.de.rejectAll">
+        <source>Default: Alle ablehnen</source>
+        <target>Standard: Alle ablehnen</target>
+      </trans-unit>
+      <trans-unit id="settings.plugin.tx_mignuticonsent.text.de.necessaryLabel">
+        <source>Category name: necessary (German)</source>
+        <target>Kategorie-Name: Notwendig (Deutsch)</target>
+      </trans-unit>
+      <trans-unit id="settings.description.plugin.tx_mignuticonsent.text.de.necessaryLabel">
+        <source>Default: Notwendig</source>
+        <target>Standard: Notwendig</target>
+      </trans-unit>
+      <trans-unit id="settings.plugin.tx_mignuticonsent.text.de.necessaryDesc">
+        <source>Category text: necessary (German)</source>
+        <target>Kategorie-Text: Notwendig (Deutsch)</target>
+      </trans-unit>
+      <trans-unit id="settings.description.plugin.tx_mignuticonsent.text.de.necessaryDesc">
+        <source>Default: Für den Betrieb der Website erforderlich, z. B. um diese Auswahl zu speichern. Immer aktiv.</source>
+        <target>Standard: Für den Betrieb der Website erforderlich, z. B. um diese Auswahl zu speichern. Immer aktiv.</target>
+      </trans-unit>
+      <trans-unit id="settings.plugin.tx_mignuticonsent.text.de.preferencesLabel">
+        <source>Category name: preferences (German)</source>
+        <target>Kategorie-Name: Komfort (Deutsch)</target>
+      </trans-unit>
+      <trans-unit id="settings.description.plugin.tx_mignuticonsent.text.de.preferencesLabel">
+        <source>Default: Komfort</source>
+        <target>Standard: Komfort</target>
+      </trans-unit>
+      <trans-unit id="settings.plugin.tx_mignuticonsent.text.de.preferencesDesc">
+        <source>Category text: preferences (German)</source>
+        <target>Kategorie-Text: Komfort (Deutsch)</target>
+      </trans-unit>
+      <trans-unit id="settings.description.plugin.tx_mignuticonsent.text.de.preferencesDesc">
+        <source>Default: Merkt sich Einstellungen wie Sprache oder Region, damit die Website komfortabler ist.</source>
+        <target>Standard: Merkt sich Einstellungen wie Sprache oder Region, damit die Website komfortabler ist.</target>
+      </trans-unit>
+      <trans-unit id="settings.plugin.tx_mignuticonsent.text.de.statisticsLabel">
+        <source>Category name: statistics (German)</source>
+        <target>Kategorie-Name: Statistik (Deutsch)</target>
+      </trans-unit>
+      <trans-unit id="settings.description.plugin.tx_mignuticonsent.text.de.statisticsLabel">
+        <source>Default: Statistik</source>
+        <target>Standard: Statistik</target>
+      </trans-unit>
+      <trans-unit id="settings.plugin.tx_mignuticonsent.text.de.statisticsDesc">
+        <source>Category text: statistics (German)</source>
+        <target>Kategorie-Text: Statistik (Deutsch)</target>
+      </trans-unit>
+      <trans-unit id="settings.description.plugin.tx_mignuticonsent.text.de.statisticsDesc">
+        <source>Default: Hilft uns zu verstehen, wie Besucher die Website nutzen, damit wir sie verbessern können.</source>
+        <target>Standard: Hilft uns zu verstehen, wie Besucher die Website nutzen, damit wir sie verbessern können.</target>
+      </trans-unit>
+      <trans-unit id="settings.plugin.tx_mignuticonsent.text.de.marketingLabel">
+        <source>Category name: marketing (German)</source>
+        <target>Kategorie-Name: Marketing (Deutsch)</target>
+      </trans-unit>
+      <trans-unit id="settings.description.plugin.tx_mignuticonsent.text.de.marketingLabel">
+        <source>Default: Marketing</source>
+        <target>Standard: Marketing</target>
+      </trans-unit>
+      <trans-unit id="settings.plugin.tx_mignuticonsent.text.de.marketingDesc">
+        <source>Category text: marketing (German)</source>
+        <target>Kategorie-Text: Marketing (Deutsch)</target>
+      </trans-unit>
+      <trans-unit id="settings.description.plugin.tx_mignuticonsent.text.de.marketingDesc">
+        <source>Default: Dienste von Werbe- und Social-Media-Partnern (z. B. Google, LinkedIn, Meta) und eingebettete Videos (YouTube). Sie können Ihr Verhalten über Websites hinweg auswerten; Daten können in die USA übermittelt werden.</source>
+        <target>Standard: Dienste von Werbe- und Social-Media-Partnern (z. B. Google, LinkedIn, Meta) und eingebettete Videos (YouTube). Sie können Ihr Verhalten über Websites hinweg auswerten; Daten können in die USA übermittelt werden.</target>
+      </trans-unit>
+      <trans-unit id="settings.plugin.tx_mignuticonsent.text.de.privacyLink">
+        <source>Link text: privacy policy (German)</source>
+        <target>Linktext: Datenschutzerklärung (Deutsch)</target>
+      </trans-unit>
+      <trans-unit id="settings.description.plugin.tx_mignuticonsent.text.de.privacyLink">
+        <source>Default: Datenschutzerklärung</source>
+        <target>Standard: Datenschutzerklärung</target>
+      </trans-unit>
+      <trans-unit id="settings.plugin.tx_mignuticonsent.text.de.imprintLink">
+        <source>Link text: imprint (German)</source>
+        <target>Linktext: Impressum (Deutsch)</target>
+      </trans-unit>
+      <trans-unit id="settings.description.plugin.tx_mignuticonsent.text.de.imprintLink">
+        <source>Default: Impressum</source>
+        <target>Standard: Impressum</target>
+      </trans-unit>
+      <trans-unit id="settings.plugin.tx_mignuticonsent.text.de.fabLabel">
+        <source>Floating button text (German)</source>
+        <target>Text schwebender Knopf (Deutsch)</target>
+      </trans-unit>
+      <trans-unit id="settings.description.plugin.tx_mignuticonsent.text.de.fabLabel">
+        <source>Default: Datenschutz</source>
+        <target>Standard: Datenschutz</target>
+      </trans-unit>
+      <trans-unit id="settings.plugin.tx_mignuticonsent.text.de.aboutText">
+        <source>Tab "About cookies" (paragraphs separated by an empty line) (German)</source>
+        <target>Reiter „Über Cookies“ (Absätze durch Leerzeile getrennt) (Deutsch)</target>
+      </trans-unit>
+      <trans-unit id="settings.description.plugin.tx_mignuticonsent.text.de.aboutText">
+        <source>Default: Cookies sind kleine Textdateien, die eine Website in Ihrem Browser speichert. Ähnlich arbeiten der lokale Speicher (localStorage) und der Sitzungsspeicher (sessionStorage) des Browsers. Manche davon sind für den Betrieb der Website notwendig, zum Beispiel um Ihre Auswahl in diesem Dialog zu speichern.</source>
+        <target>Standard: Cookies sind kleine Textdateien, die eine Website in Ihrem Browser speichert. Ähnlich arbeiten der lokale Speicher (localStorage) und der Sitzungsspeicher (sessionStorage) des Browsers. Manche davon sind für den Betrieb der Website notwendig, zum Beispiel um Ihre Auswahl in diesem Dialog zu speichern.</target>
+      </trans-unit>
+      <trans-unit id="settings.plugin.tx_mignuticonsent.text.de.impliedText">
+        <source>Banner note on implied consent (only with "Consent by scrolling"; the default depends on the mode) (German)</source>
+        <target>Banner-Hinweis stillschweigende Zustimmung (nur mit „Zustimmung durch Weitersurfen“, Standard je nach Modus) (Deutsch)</target>
+      </trans-unit>
+      <trans-unit id="settings.description.plugin.tx_mignuticonsent.text.de.impliedText">
+        <source>Default: Wenn Sie weiterscrollen oder eine andere Seite aufrufen, stimmen Sie der Verwendung aller Cookies zu.</source>
+        <target>Standard: Wenn Sie weiterscrollen oder eine andere Seite aufrufen, stimmen Sie der Verwendung aller Cookies zu.</target>
+      </trans-unit>
+      <trans-unit id="settings.plugin.tx_mignuticonsent.text.en.bannerTitle">
+        <source>Banner heading (English)</source>
+        <target>Banner-Überschrift (Englisch)</target>
+      </trans-unit>
+      <trans-unit id="settings.description.plugin.tx_mignuticonsent.text.en.bannerTitle">
+        <source>Default: Privacy settings</source>
+        <target>Standard: Privacy settings</target>
+      </trans-unit>
+      <trans-unit id="settings.plugin.tx_mignuticonsent.text.en.bannerText">
+        <source>Banner text (English)</source>
+        <target>Banner-Text (Englisch)</target>
+      </trans-unit>
+      <trans-unit id="settings.description.plugin.tx_mignuticonsent.text.en.bannerText">
+        <source>Default: We use necessary cookies. Preference, statistics and marketing services only load with your consent; data may then also reach third countries such as the USA. You can change your choice at any time.</source>
+        <target>Standard: We use necessary cookies. Preference, statistics and marketing services only load with your consent; data may then also reach third countries such as the USA. You can change your choice at any time.</target>
+      </trans-unit>
+      <trans-unit id="settings.plugin.tx_mignuticonsent.text.en.accept">
+        <source>Banner button: accept (English)</source>
+        <target>Banner-Knopf: Akzeptieren (Englisch)</target>
+      </trans-unit>
+      <trans-unit id="settings.description.plugin.tx_mignuticonsent.text.en.accept">
+        <source>Default: Accept</source>
+        <target>Standard: Accept</target>
+      </trans-unit>
+      <trans-unit id="settings.plugin.tx_mignuticonsent.text.en.reject">
+        <source>Banner button: reject (English)</source>
+        <target>Banner-Knopf: Ablehnen (Englisch)</target>
+      </trans-unit>
+      <trans-unit id="settings.description.plugin.tx_mignuticonsent.text.en.reject">
+        <source>Default: Reject</source>
+        <target>Standard: Reject</target>
+      </trans-unit>
+      <trans-unit id="settings.plugin.tx_mignuticonsent.text.en.settings">
+        <source>Banner button: settings (English)</source>
+        <target>Banner-Knopf: Einstellungen (Englisch)</target>
+      </trans-unit>
+      <trans-unit id="settings.description.plugin.tx_mignuticonsent.text.en.settings">
+        <source>Default: Settings</source>
+        <target>Standard: Settings</target>
+      </trans-unit>
+      <trans-unit id="settings.plugin.tx_mignuticonsent.text.en.dialogTitle">
+        <source>Dialog heading (English)</source>
+        <target>Dialog-Überschrift (Englisch)</target>
+      </trans-unit>
+      <trans-unit id="settings.description.plugin.tx_mignuticonsent.text.en.dialogTitle">
+        <source>Default: Privacy settings</source>
+        <target>Standard: Privacy settings</target>
+      </trans-unit>
+      <trans-unit id="settings.plugin.tx_mignuticonsent.text.en.dialogText">
+        <source>Dialog text (English)</source>
+        <target>Dialog-Text (Englisch)</target>
+      </trans-unit>
+      <trans-unit id="settings.description.plugin.tx_mignuticonsent.text.en.dialogText">
+        <source>Default: Choose which services we may use. You can withdraw your consent here at any time with effect for the future.</source>
+        <target>Standard: Choose which services we may use. You can withdraw your consent here at any time with effect for the future.</target>
+      </trans-unit>
+      <trans-unit id="settings.plugin.tx_mignuticonsent.text.en.save">
+        <source>Dialog button: save (English)</source>
+        <target>Dialog-Knopf: Speichern (Englisch)</target>
+      </trans-unit>
+      <trans-unit id="settings.description.plugin.tx_mignuticonsent.text.en.save">
+        <source>Default: Save selection</source>
+        <target>Standard: Save selection</target>
+      </trans-unit>
+      <trans-unit id="settings.plugin.tx_mignuticonsent.text.en.acceptAll">
+        <source>Dialog button: accept all (English)</source>
+        <target>Dialog-Knopf: Alle akzeptieren (Englisch)</target>
+      </trans-unit>
+      <trans-unit id="settings.description.plugin.tx_mignuticonsent.text.en.acceptAll">
+        <source>Default: Accept all</source>
+        <target>Standard: Accept all</target>
+      </trans-unit>
+      <trans-unit id="settings.plugin.tx_mignuticonsent.text.en.rejectAll">
+        <source>Dialog button: reject all (English)</source>
+        <target>Dialog-Knopf: Alle ablehnen (Englisch)</target>
+      </trans-unit>
+      <trans-unit id="settings.description.plugin.tx_mignuticonsent.text.en.rejectAll">
+        <source>Default: Reject all</source>
+        <target>Standard: Reject all</target>
+      </trans-unit>
+      <trans-unit id="settings.plugin.tx_mignuticonsent.text.en.necessaryLabel">
+        <source>Category name: necessary (English)</source>
+        <target>Kategorie-Name: Notwendig (Englisch)</target>
+      </trans-unit>
+      <trans-unit id="settings.description.plugin.tx_mignuticonsent.text.en.necessaryLabel">
+        <source>Default: Necessary</source>
+        <target>Standard: Necessary</target>
+      </trans-unit>
+      <trans-unit id="settings.plugin.tx_mignuticonsent.text.en.necessaryDesc">
+        <source>Category text: necessary (English)</source>
+        <target>Kategorie-Text: Notwendig (Englisch)</target>
+      </trans-unit>
+      <trans-unit id="settings.description.plugin.tx_mignuticonsent.text.en.necessaryDesc">
+        <source>Default: Required to run the website, e.g. to remember this choice. Always active.</source>
+        <target>Standard: Required to run the website, e.g. to remember this choice. Always active.</target>
+      </trans-unit>
+      <trans-unit id="settings.plugin.tx_mignuticonsent.text.en.preferencesLabel">
+        <source>Category name: preferences (English)</source>
+        <target>Kategorie-Name: Komfort (Englisch)</target>
+      </trans-unit>
+      <trans-unit id="settings.description.plugin.tx_mignuticonsent.text.en.preferencesLabel">
+        <source>Default: Preferences</source>
+        <target>Standard: Preferences</target>
+      </trans-unit>
+      <trans-unit id="settings.plugin.tx_mignuticonsent.text.en.preferencesDesc">
+        <source>Category text: preferences (English)</source>
+        <target>Kategorie-Text: Komfort (Englisch)</target>
+      </trans-unit>
+      <trans-unit id="settings.description.plugin.tx_mignuticonsent.text.en.preferencesDesc">
+        <source>Default: Remembers settings such as language or region to make the website more convenient.</source>
+        <target>Standard: Remembers settings such as language or region to make the website more convenient.</target>
+      </trans-unit>
+      <trans-unit id="settings.plugin.tx_mignuticonsent.text.en.statisticsLabel">
+        <source>Category name: statistics (English)</source>
+        <target>Kategorie-Name: Statistik (Englisch)</target>
+      </trans-unit>
+      <trans-unit id="settings.description.plugin.tx_mignuticonsent.text.en.statisticsLabel">
+        <source>Default: Statistics</source>
+        <target>Standard: Statistics</target>
+      </trans-unit>
+      <trans-unit id="settings.plugin.tx_mignuticonsent.text.en.statisticsDesc">
+        <source>Category text: statistics (English)</source>
+        <target>Kategorie-Text: Statistik (Englisch)</target>
+      </trans-unit>
+      <trans-unit id="settings.description.plugin.tx_mignuticonsent.text.en.statisticsDesc">
+        <source>Default: Helps us understand how visitors use the website so we can improve it.</source>
+        <target>Standard: Helps us understand how visitors use the website so we can improve it.</target>
+      </trans-unit>
+      <trans-unit id="settings.plugin.tx_mignuticonsent.text.en.marketingLabel">
+        <source>Category name: marketing (English)</source>
+        <target>Kategorie-Name: Marketing (Englisch)</target>
+      </trans-unit>
+      <trans-unit id="settings.description.plugin.tx_mignuticonsent.text.en.marketingLabel">
+        <source>Default: Marketing</source>
+        <target>Standard: Marketing</target>
+      </trans-unit>
+      <trans-unit id="settings.plugin.tx_mignuticonsent.text.en.marketingDesc">
+        <source>Category text: marketing (English)</source>
+        <target>Kategorie-Text: Marketing (Englisch)</target>
+      </trans-unit>
+      <trans-unit id="settings.description.plugin.tx_mignuticonsent.text.en.marketingDesc">
+        <source>Default: Services of advertising and social media partners (e.g. Google, LinkedIn, Meta) and embedded videos (YouTube). They may analyse your behaviour across websites; data may be transferred to the USA.</source>
+        <target>Standard: Services of advertising and social media partners (e.g. Google, LinkedIn, Meta) and embedded videos (YouTube). They may analyse your behaviour across websites; data may be transferred to the USA.</target>
+      </trans-unit>
+      <trans-unit id="settings.plugin.tx_mignuticonsent.text.en.privacyLink">
+        <source>Link text: privacy policy (English)</source>
+        <target>Linktext: Datenschutzerklärung (Englisch)</target>
+      </trans-unit>
+      <trans-unit id="settings.description.plugin.tx_mignuticonsent.text.en.privacyLink">
+        <source>Default: Privacy policy</source>
+        <target>Standard: Privacy policy</target>
+      </trans-unit>
+      <trans-unit id="settings.plugin.tx_mignuticonsent.text.en.imprintLink">
+        <source>Link text: imprint (English)</source>
+        <target>Linktext: Impressum (Englisch)</target>
+      </trans-unit>
+      <trans-unit id="settings.description.plugin.tx_mignuticonsent.text.en.imprintLink">
+        <source>Default: Imprint</source>
+        <target>Standard: Imprint</target>
+      </trans-unit>
+      <trans-unit id="settings.plugin.tx_mignuticonsent.text.en.fabLabel">
+        <source>Floating button text (English)</source>
+        <target>Text schwebender Knopf (Englisch)</target>
+      </trans-unit>
+      <trans-unit id="settings.description.plugin.tx_mignuticonsent.text.en.fabLabel">
+        <source>Default: Privacy</source>
+        <target>Standard: Privacy</target>
+      </trans-unit>
+      <trans-unit id="settings.plugin.tx_mignuticonsent.text.en.aboutText">
+        <source>Tab "About cookies" (paragraphs separated by an empty line) (English)</source>
+        <target>Reiter „Über Cookies“ (Absätze durch Leerzeile getrennt) (Englisch)</target>
+      </trans-unit>
+      <trans-unit id="settings.description.plugin.tx_mignuticonsent.text.en.aboutText">
+        <source>Default: Cookies are small text files that a website stores in your browser. The browser's local storage (localStorage) and session storage (sessionStorage) work in a similar way. Some of them are necessary to run the website, for example to remember your choice in this dialog.</source>
+        <target>Standard: Cookies are small text files that a website stores in your browser. The browser's local storage (localStorage) and session storage (sessionStorage) work in a similar way. Some of them are necessary to run the website, for example to remember your choice in this dialog.</target>
+      </trans-unit>
+      <trans-unit id="settings.plugin.tx_mignuticonsent.text.en.impliedText">
+        <source>Banner note on implied consent (only with "Consent by scrolling"; the default depends on the mode) (English)</source>
+        <target>Banner-Hinweis stillschweigende Zustimmung (nur mit „Zustimmung durch Weitersurfen“, Standard je nach Modus) (Englisch)</target>
+      </trans-unit>
+      <trans-unit id="settings.description.plugin.tx_mignuticonsent.text.en.impliedText">
+        <source>Default: If you continue scrolling or open another page, you agree to the use of all cookies.</source>
+        <target>Standard: If you continue scrolling or open another page, you agree to the use of all cookies.</target>
+      </trans-unit>
+    </body>
+  </file>
+</xliff>
